@@ -1,0 +1,1802 @@
+[
+  {
+    "type": "figure",
+    "name": "usecase-tongquat",
+    "caption": "Biểu đồ ca sử dụng tổng quát của hệ thống",
+    "kind": "global"
+  },
+  {
+    "type": "figure",
+    "name": "quanhe-dulieu",
+    "caption": "Các quan hệ chính của dữ liệu thuê phòng",
+    "kind": "erd"
+  },
+  {
+    "type": "figure",
+    "name": "usecase-chinhanh",
+    "caption": "Biểu đồ ca sử dụng quản lý chi nhánh",
+    "kind": "usecase",
+    "module": {
+      "key": "chinhanh",
+      "title": "Quản lý chi nhánh",
+      "actor": "Quản trị viên",
+      "tables": [
+        "houses"
+      ],
+      "intro": "Chi nhánh là đơn vị tổ chức các phòng theo địa điểm trong cùng một đơn vị vận hành. Chức năng quản lý chi nhánh lưu tên, địa chỉ, số điện thoại, mô tả và trạng thái hoạt động, đồng thời hiển thị số phòng liên quan. Việc ngừng hoạt động một chi nhánh ảnh hưởng đến khả năng hiển thị và đặt thuê phòng trên trang công khai.",
+      "cases": [
+        "Xem danh sách chi nhánh",
+        "Thêm chi nhánh",
+        "Sửa thông tin chi nhánh",
+        "Đổi trạng thái hoạt động"
+      ],
+      "actions": [
+        [
+          "Thêm chi nhánh",
+          "Thiết lập địa điểm quản lý mới.",
+          [
+            "Mở mục Chi nhánh và chọn thêm mới.",
+            "Nhập tên, địa chỉ, thông tin liên hệ và trạng thái hoạt động.",
+            "Máy chủ kiểm tra tên và địa chỉ bắt buộc, giới hạn độ dài các trường.",
+            "Lưu bản ghi và chuyển về danh sách có thông báo kết quả."
+          ]
+        ],
+        [
+          "Cập nhật chi nhánh",
+          "Điều chỉnh thông tin địa điểm và khả năng tiếp nhận khách.",
+          [
+            "Chọn chi nhánh cần sửa.",
+            "Cập nhật thông tin và lựa chọn trạng thái hoạt động.",
+            "Gửi biểu mẫu để kiểm tra dữ liệu và lưu thay đổi.",
+            "Phòng thuộc chi nhánh ngừng hoạt động không xuất hiện trong danh sách phòng được phép đặt thuê."
+          ]
+        ]
+      ],
+      "rules": "Danh sách quản trị phân trang 10 chi nhánh và lấy số phòng qua quan hệ dữ liệu. Thao tác xóa được gọi trực tiếp từ controller; chuỗi ràng buộc dữ liệu có thể ngăn xóa khi đã phát sinh lịch sử thuê. Giao diện cần phản hồi rõ trường hợp này. Không coi việc tắt chi nhánh là chấm dứt các hợp đồng đang có.",
+      "flow": [
+        "Chọn thêm hoặc sửa chi nhánh",
+        "Gửi tên và địa chỉ",
+        "Kiểm tra thông tin bắt buộc",
+        "Lưu thông tin chi nhánh",
+        "Trả danh sách và thông báo"
+      ],
+      "ui": "Màn hình danh sách thể hiện tên chi nhánh, địa chỉ, số phòng và trạng thái hoạt động; các thao tác thêm, sửa và xóa được đặt theo từng bản ghi. Biểu mẫu thêm và sửa sử dụng chung nhóm thông tin cơ bản. Khi cập nhật trạng thái, người quản trị cần nhận biết tác động đến danh mục phòng công khai.",
+      "route": "/admin/houses",
+      "view": "admin/houses/index.blade.php",
+      "source": "app/Http/Controllers/Admin/HouseController.php",
+      "tests": [
+        [
+          "Tạo chi nhánh hợp lệ",
+          "Nhập đủ tên và địa chỉ rồi lưu.",
+          "Chi nhánh xuất hiện trong danh sách."
+        ],
+        [
+          "Thiếu địa chỉ",
+          "Để trống địa chỉ rồi gửi biểu mẫu.",
+          "Hiển thị lỗi, không tạo bản ghi thiếu dữ liệu."
+        ]
+      ],
+      "section": "2.2"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "tuan-tu-chinhanh",
+    "caption": "Biểu đồ tuần tự quản lý chi nhánh",
+    "kind": "sequence",
+    "module": {
+      "key": "chinhanh",
+      "title": "Quản lý chi nhánh",
+      "actor": "Quản trị viên",
+      "tables": [
+        "houses"
+      ],
+      "intro": "Chi nhánh là đơn vị tổ chức các phòng theo địa điểm trong cùng một đơn vị vận hành. Chức năng quản lý chi nhánh lưu tên, địa chỉ, số điện thoại, mô tả và trạng thái hoạt động, đồng thời hiển thị số phòng liên quan. Việc ngừng hoạt động một chi nhánh ảnh hưởng đến khả năng hiển thị và đặt thuê phòng trên trang công khai.",
+      "cases": [
+        "Xem danh sách chi nhánh",
+        "Thêm chi nhánh",
+        "Sửa thông tin chi nhánh",
+        "Đổi trạng thái hoạt động"
+      ],
+      "actions": [
+        [
+          "Thêm chi nhánh",
+          "Thiết lập địa điểm quản lý mới.",
+          [
+            "Mở mục Chi nhánh và chọn thêm mới.",
+            "Nhập tên, địa chỉ, thông tin liên hệ và trạng thái hoạt động.",
+            "Máy chủ kiểm tra tên và địa chỉ bắt buộc, giới hạn độ dài các trường.",
+            "Lưu bản ghi và chuyển về danh sách có thông báo kết quả."
+          ]
+        ],
+        [
+          "Cập nhật chi nhánh",
+          "Điều chỉnh thông tin địa điểm và khả năng tiếp nhận khách.",
+          [
+            "Chọn chi nhánh cần sửa.",
+            "Cập nhật thông tin và lựa chọn trạng thái hoạt động.",
+            "Gửi biểu mẫu để kiểm tra dữ liệu và lưu thay đổi.",
+            "Phòng thuộc chi nhánh ngừng hoạt động không xuất hiện trong danh sách phòng được phép đặt thuê."
+          ]
+        ]
+      ],
+      "rules": "Danh sách quản trị phân trang 10 chi nhánh và lấy số phòng qua quan hệ dữ liệu. Thao tác xóa được gọi trực tiếp từ controller; chuỗi ràng buộc dữ liệu có thể ngăn xóa khi đã phát sinh lịch sử thuê. Giao diện cần phản hồi rõ trường hợp này. Không coi việc tắt chi nhánh là chấm dứt các hợp đồng đang có.",
+      "flow": [
+        "Chọn thêm hoặc sửa chi nhánh",
+        "Gửi tên và địa chỉ",
+        "Kiểm tra thông tin bắt buộc",
+        "Lưu thông tin chi nhánh",
+        "Trả danh sách và thông báo"
+      ],
+      "ui": "Màn hình danh sách thể hiện tên chi nhánh, địa chỉ, số phòng và trạng thái hoạt động; các thao tác thêm, sửa và xóa được đặt theo từng bản ghi. Biểu mẫu thêm và sửa sử dụng chung nhóm thông tin cơ bản. Khi cập nhật trạng thái, người quản trị cần nhận biết tác động đến danh mục phòng công khai.",
+      "route": "/admin/houses",
+      "view": "admin/houses/index.blade.php",
+      "source": "app/Http/Controllers/Admin/HouseController.php",
+      "tests": [
+        [
+          "Tạo chi nhánh hợp lệ",
+          "Nhập đủ tên và địa chỉ rồi lưu.",
+          "Chi nhánh xuất hiện trong danh sách."
+        ],
+        [
+          "Thiếu địa chỉ",
+          "Để trống địa chỉ rồi gửi biểu mẫu.",
+          "Hiển thị lỗi, không tạo bản ghi thiếu dữ liệu."
+        ]
+      ],
+      "section": "2.2"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "usecase-phong",
+    "caption": "Biểu đồ ca sử dụng quản lý phòng và loại phòng",
+    "kind": "usecase",
+    "module": {
+      "key": "phong",
+      "title": "Quản lý phòng và loại phòng",
+      "actor": "Quản trị viên",
+      "tables": [
+        "rooms",
+        "room_types",
+        "services",
+        "room_services"
+      ],
+      "intro": "Phòng là đối tượng trực tiếp được giới thiệu cho khách và liên kết với hợp đồng thuê. Hệ thống quản lý chi nhánh, loại phòng, tầng, giá niêm yết, diện tích, sức chứa và ảnh phòng. Loại phòng cung cấp dữ liệu phân loại cho biểu mẫu phòng; mã hiện tại chưa khai báo nhóm route quản trị riêng để thêm, sửa và xóa loại phòng.",
+      "cases": [
+        "Xem và lọc phòng",
+        "Thêm phòng và ảnh",
+        "Sửa thông tin phòng",
+        "Xem lịch sử thuê"
+      ],
+      "actions": [
+        [
+          "Thêm phòng",
+          "Bổ sung phòng có thể khai thác trong một chi nhánh.",
+          [
+            "Mở biểu mẫu thêm phòng và chọn chi nhánh, loại phòng nếu có.",
+            "Nhập tên, tầng, giá, diện tích và sức chứa.",
+            "Chọn ảnh phòng; mỗi ảnh được kiểm tra định dạng ảnh và giới hạn 2 MB.",
+            "Hệ thống lưu ảnh trên vùng công khai, lưu thông tin phòng và trả về danh sách."
+          ]
+        ],
+        [
+          "Cập nhật phòng",
+          "Điều chỉnh thông tin mà vẫn duy trì trạng thái thuê nhất quán.",
+          [
+            "Chọn phòng cần sửa và thay đổi thông tin.",
+            "Máy chủ kiểm tra sức chứa không thấp hơn số người trong hợp đồng active hoặc draft liên quan.",
+            "Khóa bản ghi phòng trong giao dịch rồi cập nhật dữ liệu.",
+            "Tính lại trạng thái theo hợp đồng để phòng đang được giữ chỗ không bị mở thuê do sửa mô tả."
+          ]
+        ]
+      ],
+      "rules": "Các trạng thái phòng gồm available, reserved, rented và maintenance. Giá trên phòng là giá niêm yết; giá trên hợp đồng là giá áp dụng cho lần thuê. Dịch vụ được liên kết qua room_services, có thể có đơn giá riêng và cờ hoạt động. Việc có bảng services không đồng nghĩa đã có màn hình CRUD dịch vụ độc lập.",
+      "flow": [
+        "Mở biểu mẫu phòng",
+        "Gửi thông tin và ảnh",
+        "Kiểm tra chi nhánh và sức chứa",
+        "Lưu thông tin phòng hợp lệ",
+        "Cập nhật tình trạng phòng"
+      ],
+      "ui": "Danh sách phòng có bộ lọc theo chi nhánh và trạng thái, phân trang 15 bản ghi. Các thẻ phòng hoặc hàng dữ liệu thể hiện ảnh đại diện, số phòng, chi nhánh, diện tích, giá thuê và trạng thái. Trang chi tiết tập hợp lịch sử hợp đồng và dịch vụ gắn với phòng, giúp người quản trị kiểm tra trước khi chỉnh sửa.",
+      "route": "/admin/rooms",
+      "view": "admin/rooms/index.blade.php",
+      "source": "app/Http/Controllers/Admin/RoomController.php",
+      "tests": [
+        [
+          "Giữ chỗ khi sửa mô tả",
+          "Sửa mô tả phòng reserved có hợp đồng draft.",
+          "Phòng vẫn ở trạng thái reserved."
+        ],
+        [
+          "Giảm sức chứa không hợp lệ",
+          "Đặt sức chứa thấp hơn số người trong hợp đồng.",
+          "Máy chủ từ chối và giữ dữ liệu trước đó."
+        ]
+      ],
+      "section": "2.3"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "tuan-tu-phong",
+    "caption": "Biểu đồ tuần tự quản lý phòng và loại phòng",
+    "kind": "sequence",
+    "module": {
+      "key": "phong",
+      "title": "Quản lý phòng và loại phòng",
+      "actor": "Quản trị viên",
+      "tables": [
+        "rooms",
+        "room_types",
+        "services",
+        "room_services"
+      ],
+      "intro": "Phòng là đối tượng trực tiếp được giới thiệu cho khách và liên kết với hợp đồng thuê. Hệ thống quản lý chi nhánh, loại phòng, tầng, giá niêm yết, diện tích, sức chứa và ảnh phòng. Loại phòng cung cấp dữ liệu phân loại cho biểu mẫu phòng; mã hiện tại chưa khai báo nhóm route quản trị riêng để thêm, sửa và xóa loại phòng.",
+      "cases": [
+        "Xem và lọc phòng",
+        "Thêm phòng và ảnh",
+        "Sửa thông tin phòng",
+        "Xem lịch sử thuê"
+      ],
+      "actions": [
+        [
+          "Thêm phòng",
+          "Bổ sung phòng có thể khai thác trong một chi nhánh.",
+          [
+            "Mở biểu mẫu thêm phòng và chọn chi nhánh, loại phòng nếu có.",
+            "Nhập tên, tầng, giá, diện tích và sức chứa.",
+            "Chọn ảnh phòng; mỗi ảnh được kiểm tra định dạng ảnh và giới hạn 2 MB.",
+            "Hệ thống lưu ảnh trên vùng công khai, lưu thông tin phòng và trả về danh sách."
+          ]
+        ],
+        [
+          "Cập nhật phòng",
+          "Điều chỉnh thông tin mà vẫn duy trì trạng thái thuê nhất quán.",
+          [
+            "Chọn phòng cần sửa và thay đổi thông tin.",
+            "Máy chủ kiểm tra sức chứa không thấp hơn số người trong hợp đồng active hoặc draft liên quan.",
+            "Khóa bản ghi phòng trong giao dịch rồi cập nhật dữ liệu.",
+            "Tính lại trạng thái theo hợp đồng để phòng đang được giữ chỗ không bị mở thuê do sửa mô tả."
+          ]
+        ]
+      ],
+      "rules": "Các trạng thái phòng gồm available, reserved, rented và maintenance. Giá trên phòng là giá niêm yết; giá trên hợp đồng là giá áp dụng cho lần thuê. Dịch vụ được liên kết qua room_services, có thể có đơn giá riêng và cờ hoạt động. Việc có bảng services không đồng nghĩa đã có màn hình CRUD dịch vụ độc lập.",
+      "flow": [
+        "Mở biểu mẫu phòng",
+        "Gửi thông tin và ảnh",
+        "Kiểm tra chi nhánh và sức chứa",
+        "Lưu thông tin phòng hợp lệ",
+        "Cập nhật tình trạng phòng"
+      ],
+      "ui": "Danh sách phòng có bộ lọc theo chi nhánh và trạng thái, phân trang 15 bản ghi. Các thẻ phòng hoặc hàng dữ liệu thể hiện ảnh đại diện, số phòng, chi nhánh, diện tích, giá thuê và trạng thái. Trang chi tiết tập hợp lịch sử hợp đồng và dịch vụ gắn với phòng, giúp người quản trị kiểm tra trước khi chỉnh sửa.",
+      "route": "/admin/rooms",
+      "view": "admin/rooms/index.blade.php",
+      "source": "app/Http/Controllers/Admin/RoomController.php",
+      "tests": [
+        [
+          "Giữ chỗ khi sửa mô tả",
+          "Sửa mô tả phòng reserved có hợp đồng draft.",
+          "Phòng vẫn ở trạng thái reserved."
+        ],
+        [
+          "Giảm sức chứa không hợp lệ",
+          "Đặt sức chứa thấp hơn số người trong hợp đồng.",
+          "Máy chủ từ chối và giữ dữ liệu trước đó."
+        ]
+      ],
+      "section": "2.3"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "usecase-khachthue",
+    "caption": "Biểu đồ ca sử dụng quản lý khách thuê",
+    "kind": "usecase",
+    "module": {
+      "key": "khachthue",
+      "title": "Quản lý khách thuê",
+      "actor": "Quản trị viên",
+      "tables": [
+        "users",
+        "tenants"
+      ],
+      "intro": "Hồ sơ khách thuê được tách khỏi tài khoản đăng nhập. Bảng users lưu tên, email và thông tin xác thực; bảng tenants lưu thông tin nhân thân, liên hệ và đường dẫn giấy tờ. Cách tổ chức này cho phép một tài khoản tiếp tục theo dõi lịch sử hợp đồng, hóa đơn và sự cố trong quá trình thuê.",
+      "cases": [
+        "Tra cứu khách thuê",
+        "Thêm hồ sơ khách thuê",
+        "Sửa hồ sơ khách thuê",
+        "Xem liên hệ khách thuê"
+      ],
+      "actions": [
+        [
+          "Tạo khách thuê trực tiếp",
+          "Cấp tài khoản và hồ sơ cho khách được tiếp nhận tại cơ sở.",
+          [
+            "Quản trị viên nhập họ tên, email và thông tin nhân thân.",
+            "Hệ thống kiểm tra email duy nhất và số CCCD duy nhất nếu được nhập.",
+            "Tạo tài khoản, gán vai trò tenant và tạo hồ sơ trong cùng giao dịch.",
+            "Trả về danh sách khách thuê; việc đổi mật khẩu cấp ban đầu cần được thực hiện trong quy trình bàn giao tài khoản."
+          ]
+        ],
+        [
+          "Tra cứu và sửa hồ sơ",
+          "Tìm đúng người thuê và cập nhật thông tin liên hệ.",
+          [
+            "Nhập từ khóa họ tên, email, điện thoại hoặc CCCD.",
+            "Máy chủ tìm trên toàn bộ tập dữ liệu rồi phân trang kết quả.",
+            "Mở hồ sơ cần sửa và cập nhật thông tin.",
+            "Kiểm tra ràng buộc duy nhất trước khi ghi dữ liệu."
+          ]
+        ]
+      ],
+      "rules": "Từ khóa tìm kiếm được giới hạn 100 ký tự. Không đưa ảnh CCCD vào thư mục lưu trữ công khai. Hồ sơ có hợp đồng phát sinh cần giữ lịch sử; ràng buộc tham chiếu trên contracts bảo vệ dữ liệu thuê khi có yêu cầu xóa tài khoản liên quan. Cần tiếp tục kiểm thử phản hồi giao diện của các thao tác xóa bị cơ sở dữ liệu từ chối.",
+      "flow": [
+        "Nhập từ khóa tìm khách",
+        "Gửi yêu cầu tìm kiếm",
+        "Tìm tài khoản và hồ sơ phù hợp",
+        "Lấy danh sách theo từng trang",
+        "Hiển thị kết quả tìm kiếm"
+      ],
+      "ui": "Màn hình khách thuê hiển thị thông tin tài khoản và liên hệ, có ô tìm kiếm phía trên danh sách. Bộ lọc được thực hiện ở máy chủ nên vẫn tìm được khách ngoài trang hiện tại. Biểu mẫu tạo và sửa gồm tên, email, CCCD, điện thoại, địa chỉ, quê quán, ngày sinh và giới tính; không hiển thị mật khẩu đã băm.",
+      "route": "/admin/tenants",
+      "view": "admin/tenants/index.blade.php",
+      "source": "app/Http/Controllers/Admin/TenantController.php",
+      "tests": [
+        [
+          "Tìm ngoài trang hiện tại",
+          "Tìm tên một người nằm ở trang dữ liệu sau.",
+          "Kết quả vẫn chứa người phù hợp."
+        ],
+        [
+          "Email bị trùng",
+          "Tạo khách bằng email đã tồn tại.",
+          "Báo lỗi và không tạo tài khoản thứ hai."
+        ]
+      ],
+      "section": "2.4"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "tuan-tu-khachthue",
+    "caption": "Biểu đồ tuần tự quản lý khách thuê",
+    "kind": "sequence",
+    "module": {
+      "key": "khachthue",
+      "title": "Quản lý khách thuê",
+      "actor": "Quản trị viên",
+      "tables": [
+        "users",
+        "tenants"
+      ],
+      "intro": "Hồ sơ khách thuê được tách khỏi tài khoản đăng nhập. Bảng users lưu tên, email và thông tin xác thực; bảng tenants lưu thông tin nhân thân, liên hệ và đường dẫn giấy tờ. Cách tổ chức này cho phép một tài khoản tiếp tục theo dõi lịch sử hợp đồng, hóa đơn và sự cố trong quá trình thuê.",
+      "cases": [
+        "Tra cứu khách thuê",
+        "Thêm hồ sơ khách thuê",
+        "Sửa hồ sơ khách thuê",
+        "Xem liên hệ khách thuê"
+      ],
+      "actions": [
+        [
+          "Tạo khách thuê trực tiếp",
+          "Cấp tài khoản và hồ sơ cho khách được tiếp nhận tại cơ sở.",
+          [
+            "Quản trị viên nhập họ tên, email và thông tin nhân thân.",
+            "Hệ thống kiểm tra email duy nhất và số CCCD duy nhất nếu được nhập.",
+            "Tạo tài khoản, gán vai trò tenant và tạo hồ sơ trong cùng giao dịch.",
+            "Trả về danh sách khách thuê; việc đổi mật khẩu cấp ban đầu cần được thực hiện trong quy trình bàn giao tài khoản."
+          ]
+        ],
+        [
+          "Tra cứu và sửa hồ sơ",
+          "Tìm đúng người thuê và cập nhật thông tin liên hệ.",
+          [
+            "Nhập từ khóa họ tên, email, điện thoại hoặc CCCD.",
+            "Máy chủ tìm trên toàn bộ tập dữ liệu rồi phân trang kết quả.",
+            "Mở hồ sơ cần sửa và cập nhật thông tin.",
+            "Kiểm tra ràng buộc duy nhất trước khi ghi dữ liệu."
+          ]
+        ]
+      ],
+      "rules": "Từ khóa tìm kiếm được giới hạn 100 ký tự. Không đưa ảnh CCCD vào thư mục lưu trữ công khai. Hồ sơ có hợp đồng phát sinh cần giữ lịch sử; ràng buộc tham chiếu trên contracts bảo vệ dữ liệu thuê khi có yêu cầu xóa tài khoản liên quan. Cần tiếp tục kiểm thử phản hồi giao diện của các thao tác xóa bị cơ sở dữ liệu từ chối.",
+      "flow": [
+        "Nhập từ khóa tìm khách",
+        "Gửi yêu cầu tìm kiếm",
+        "Tìm tài khoản và hồ sơ phù hợp",
+        "Lấy danh sách theo từng trang",
+        "Hiển thị kết quả tìm kiếm"
+      ],
+      "ui": "Màn hình khách thuê hiển thị thông tin tài khoản và liên hệ, có ô tìm kiếm phía trên danh sách. Bộ lọc được thực hiện ở máy chủ nên vẫn tìm được khách ngoài trang hiện tại. Biểu mẫu tạo và sửa gồm tên, email, CCCD, điện thoại, địa chỉ, quê quán, ngày sinh và giới tính; không hiển thị mật khẩu đã băm.",
+      "route": "/admin/tenants",
+      "view": "admin/tenants/index.blade.php",
+      "source": "app/Http/Controllers/Admin/TenantController.php",
+      "tests": [
+        [
+          "Tìm ngoài trang hiện tại",
+          "Tìm tên một người nằm ở trang dữ liệu sau.",
+          "Kết quả vẫn chứa người phù hợp."
+        ],
+        [
+          "Email bị trùng",
+          "Tạo khách bằng email đã tồn tại.",
+          "Báo lỗi và không tạo tài khoản thứ hai."
+        ]
+      ],
+      "section": "2.4"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "usecase-datphong",
+    "caption": "Biểu đồ ca sử dụng tra cứu phòng và đặt thuê trực tuyến",
+    "kind": "usecase",
+    "module": {
+      "key": "datphong",
+      "title": "Tra cứu phòng và đặt thuê trực tuyến",
+      "actor": "Khách hàng và quản trị viên",
+      "tables": [
+        "booking_requests",
+        "booking_request_audits"
+      ],
+      "intro": "Khách truy cập có thể xem phòng trống, lọc theo chi nhánh, ngân sách, sức chứa và thứ tự sắp xếp. Sau khi đăng ký tài khoản customer, khách gửi yêu cầu thuê kèm thông tin liên hệ, ngày chuyển vào và nhu cầu lưu trú. Quản trị viên duyệt hoặc từ chối; yêu cầu được duyệt tiếp tục qua bước giấy tờ, ký xác nhận và đặt cọc.",
+      "cases": [
+        "Tìm và xem phòng trống",
+        "Gửi yêu cầu đặt thuê",
+        "Theo dõi yêu cầu của mình",
+        "Duyệt hoặc từ chối yêu cầu"
+      ],
+      "actions": [
+        [
+          "Gửi yêu cầu thuê",
+          "Ghi nhận nhu cầu của khách cho một phòng còn khả dụng.",
+          [
+            "Khách đăng nhập và mở chi tiết phòng.",
+            "Chọn yêu cầu đặt thuê, nhập thông tin cá nhân, ngày dự kiến và số người.",
+            "Máy chủ kiểm tra phòng còn trống, chi nhánh hoạt động và dữ liệu yêu cầu hợp lệ.",
+            "Lưu yêu cầu pending để quản trị viên xét duyệt; bước gửi yêu cầu chưa tự tạo hợp đồng active."
+          ]
+        ],
+        [
+          "Duyệt yêu cầu",
+          "Giữ chỗ và mở thủ tục nhận phòng.",
+          [
+            "Quản trị viên mở yêu cầu pending, xác định thời hạn thuê và mức cọc.",
+            "Hệ thống khóa phòng và yêu cầu, kiểm tra chưa có hợp đồng active hoặc draft cạnh tranh.",
+            "Tạo hoặc lấy hồ sơ tenant, tạo hợp đồng draft và đổi vai trò người gửi thành tenant.",
+            "Đặt phòng về reserved, yêu cầu về approved, ghi nhật ký và tạo thông báo trong hệ thống."
+          ]
+        ]
+      ],
+      "rules": "Thời gian giữ chỗ sau khi duyệt là 48 giờ. Tác vụ định kỳ quét yêu cầu quá hạn, hủy hợp đồng nháp chưa hoàn tất và đồng bộ lại trạng thái phòng. Chính sách BookingRequestPolicy kiểm soát quyền xem, tải giấy tờ, ký và đặt cọc theo chủ sở hữu và vòng đời yêu cầu. Khách chỉ theo dõi yêu cầu của chính mình.",
+      "flow": [
+        "Khách gửi yêu cầu thuê",
+        "Ghi nhận yêu cầu chờ xử lý",
+        "Kiểm tra phòng trước khi duyệt",
+        "Lưu hồ sơ và hợp đồng nháp",
+        "Chuyển phòng sang giữ chỗ"
+      ],
+      "ui": "Trang công khai có bộ lọc và thẻ phòng; trang chi tiết cung cấp ảnh, giá, diện tích, sức chứa và thông tin chi nhánh. Mục Yêu cầu của tôi hiển thị trạng thái cùng bước cần hoàn tất. Sau khi được duyệt và đăng nhập lại, khách có thể tiếp tục thủ tục từ bảng điều khiển người thuê thay vì phải tìm lại đường dẫn cũ.",
+      "route": "/booking/my-requests",
+      "view": "booking/index.blade.php",
+      "source": "app/Services/Booking/BookingApprovalService.php",
+      "tests": [
+        [
+          "Duyệt phòng còn trống",
+          "Admin duyệt yêu cầu pending hợp lệ.",
+          "Có hợp đồng draft và phòng reserved."
+        ],
+        [
+          "Xem yêu cầu người khác",
+          "Đổi mã yêu cầu sang mã của khách khác.",
+          "Bị từ chối truy cập."
+        ]
+      ],
+      "section": "2.5"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "tuan-tu-datphong",
+    "caption": "Biểu đồ tuần tự tra cứu phòng và đặt thuê trực tuyến",
+    "kind": "sequence",
+    "module": {
+      "key": "datphong",
+      "title": "Tra cứu phòng và đặt thuê trực tuyến",
+      "actor": "Khách hàng và quản trị viên",
+      "tables": [
+        "booking_requests",
+        "booking_request_audits"
+      ],
+      "intro": "Khách truy cập có thể xem phòng trống, lọc theo chi nhánh, ngân sách, sức chứa và thứ tự sắp xếp. Sau khi đăng ký tài khoản customer, khách gửi yêu cầu thuê kèm thông tin liên hệ, ngày chuyển vào và nhu cầu lưu trú. Quản trị viên duyệt hoặc từ chối; yêu cầu được duyệt tiếp tục qua bước giấy tờ, ký xác nhận và đặt cọc.",
+      "cases": [
+        "Tìm và xem phòng trống",
+        "Gửi yêu cầu đặt thuê",
+        "Theo dõi yêu cầu của mình",
+        "Duyệt hoặc từ chối yêu cầu"
+      ],
+      "actions": [
+        [
+          "Gửi yêu cầu thuê",
+          "Ghi nhận nhu cầu của khách cho một phòng còn khả dụng.",
+          [
+            "Khách đăng nhập và mở chi tiết phòng.",
+            "Chọn yêu cầu đặt thuê, nhập thông tin cá nhân, ngày dự kiến và số người.",
+            "Máy chủ kiểm tra phòng còn trống, chi nhánh hoạt động và dữ liệu yêu cầu hợp lệ.",
+            "Lưu yêu cầu pending để quản trị viên xét duyệt; bước gửi yêu cầu chưa tự tạo hợp đồng active."
+          ]
+        ],
+        [
+          "Duyệt yêu cầu",
+          "Giữ chỗ và mở thủ tục nhận phòng.",
+          [
+            "Quản trị viên mở yêu cầu pending, xác định thời hạn thuê và mức cọc.",
+            "Hệ thống khóa phòng và yêu cầu, kiểm tra chưa có hợp đồng active hoặc draft cạnh tranh.",
+            "Tạo hoặc lấy hồ sơ tenant, tạo hợp đồng draft và đổi vai trò người gửi thành tenant.",
+            "Đặt phòng về reserved, yêu cầu về approved, ghi nhật ký và tạo thông báo trong hệ thống."
+          ]
+        ]
+      ],
+      "rules": "Thời gian giữ chỗ sau khi duyệt là 48 giờ. Tác vụ định kỳ quét yêu cầu quá hạn, hủy hợp đồng nháp chưa hoàn tất và đồng bộ lại trạng thái phòng. Chính sách BookingRequestPolicy kiểm soát quyền xem, tải giấy tờ, ký và đặt cọc theo chủ sở hữu và vòng đời yêu cầu. Khách chỉ theo dõi yêu cầu của chính mình.",
+      "flow": [
+        "Khách gửi yêu cầu thuê",
+        "Ghi nhận yêu cầu chờ xử lý",
+        "Kiểm tra phòng trước khi duyệt",
+        "Lưu hồ sơ và hợp đồng nháp",
+        "Chuyển phòng sang giữ chỗ"
+      ],
+      "ui": "Trang công khai có bộ lọc và thẻ phòng; trang chi tiết cung cấp ảnh, giá, diện tích, sức chứa và thông tin chi nhánh. Mục Yêu cầu của tôi hiển thị trạng thái cùng bước cần hoàn tất. Sau khi được duyệt và đăng nhập lại, khách có thể tiếp tục thủ tục từ bảng điều khiển người thuê thay vì phải tìm lại đường dẫn cũ.",
+      "route": "/booking/my-requests",
+      "view": "booking/index.blade.php",
+      "source": "app/Services/Booking/BookingApprovalService.php",
+      "tests": [
+        [
+          "Duyệt phòng còn trống",
+          "Admin duyệt yêu cầu pending hợp lệ.",
+          "Có hợp đồng draft và phòng reserved."
+        ],
+        [
+          "Xem yêu cầu người khác",
+          "Đổi mã yêu cầu sang mã của khách khác.",
+          "Bị từ chối truy cập."
+        ]
+      ],
+      "section": "2.5"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "usecase-hopdong",
+    "caption": "Biểu đồ ca sử dụng quản lý hợp đồng và ký xác nhận",
+    "kind": "usecase",
+    "module": {
+      "key": "hopdong",
+      "title": "Quản lý hợp đồng và ký xác nhận",
+      "actor": "Quản trị viên và người thuê",
+      "tables": [
+        "contracts"
+      ],
+      "intro": "Hợp đồng liên kết người thuê với phòng và lưu giá thuê, tiền cọc, thời hạn, số người ở cùng trạng thái thực hiện. Hệ thống hỗ trợ hợp đồng được lập trực tiếp bởi quản trị viên và hợp đồng nháp sinh ra khi duyệt đặt phòng. Trong luồng trực tuyến, người thuê tải giấy tờ và vẽ chữ ký xác nhận trước khi thanh toán cọc.",
+      "cases": [
+        "Lập và xem hợp đồng",
+        "Tải giấy tờ của mình",
+        "Ký xác nhận hợp đồng",
+        "Chuyển phòng và giữ lịch sử"
+      ],
+      "actions": [
+        [
+          "Ký xác nhận trực tuyến",
+          "Ghi nhận sự xác nhận của người thuê đối với hợp đồng nháp.",
+          [
+            "Người thuê hoàn tất hai mặt giấy tờ theo yêu cầu.",
+            "Mở nội dung hợp đồng và vẽ chữ ký trên vùng ký.",
+            "Máy chủ kiểm tra chủ sở hữu, trạng thái và dữ liệu ảnh PNG, giới hạn kích thước ảnh 4096 × 4096 điểm ảnh.",
+            "Lưu ảnh chữ ký trong vùng riêng, thời điểm ký và nhật ký; chuyển sang bước đặt cọc."
+          ]
+        ],
+        [
+          "Chuyển phòng",
+          "Chuyển khách sang phòng khác và bảo toàn lịch sử cùng cọc thực nhận.",
+          [
+            "Chọn hợp đồng active và phòng mới còn trống, đủ sức chứa.",
+            "Nhập ngày chuyển, giá thuê mới, cọc mới và phụ phí nếu có.",
+            "Máy chủ khóa hai phòng theo thứ tự mã, kiểm tra hợp đồng và các khoản cần đối soát.",
+            "Kết thúc hợp đồng cũ, tạo hợp đồng mới, liên kết hợp đồng chuyển tiếp và ghi phần cọc đã chuyển bằng giao dịch nội bộ."
+          ]
+        ]
+      ],
+      "rules": "Các trạng thái hợp đồng gồm draft, active, expired, terminated và cancelled. Không cho dùng biểu mẫu quản trị để tùy ý kích hoạt hợp đồng draft hoặc cancelled. Hợp đồng đã chuyển phòng hoặc quyết toán không được kích hoạt lại. Khi mức cọc bằng 0, hoàn tất chữ ký hợp lệ có thể kích hoạt hợp đồng mà không cần giao dịch thanh toán.",
+      "flow": [
+        "Người thuê gửi chữ ký",
+        "Kiểm tra quyền và giấy tờ",
+        "Kiểm tra điều kiện hợp đồng",
+        "Lưu chữ ký và thời điểm ký",
+        "Tiếp tục hoàn tất thủ tục thuê"
+      ],
+      "ui": "Danh sách hợp đồng phân biệt rõ nháp chưa hoàn tất, đang hoạt động và đã hủy. Trang chi tiết trình bày phòng, khách, thời hạn, giá thuê, cọc và lịch sử hóa đơn; quản trị viên có thể tải PDF hợp đồng. Màn hình ký đặt nội dung hợp đồng cạnh vùng chữ ký và hướng dẫn bước tiếp theo. Đây là cơ chế lưu ảnh chữ ký xác nhận, chưa có cơ sở kết luận là dịch vụ chữ ký số được chứng thực.",
+      "route": "/admin/contracts",
+      "view": "admin/contracts/index.blade.php",
+      "source": "app/Http/Controllers/Admin/ContractController.php",
+      "tests": [
+        [
+          "Chữ ký giả định dạng",
+          "Gửi nội dung không phải ảnh PNG hợp lệ.",
+          "Từ chối, không đánh dấu đã ký."
+        ],
+        [
+          "Chuyển sang phòng không đủ chỗ",
+          "Chọn phòng có sức chứa thấp hơn số người.",
+          "Từ chối, hợp đồng cũ giữ nguyên."
+        ]
+      ],
+      "section": "2.6"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "tuan-tu-hopdong",
+    "caption": "Biểu đồ tuần tự quản lý hợp đồng và ký xác nhận",
+    "kind": "sequence",
+    "module": {
+      "key": "hopdong",
+      "title": "Quản lý hợp đồng và ký xác nhận",
+      "actor": "Quản trị viên và người thuê",
+      "tables": [
+        "contracts"
+      ],
+      "intro": "Hợp đồng liên kết người thuê với phòng và lưu giá thuê, tiền cọc, thời hạn, số người ở cùng trạng thái thực hiện. Hệ thống hỗ trợ hợp đồng được lập trực tiếp bởi quản trị viên và hợp đồng nháp sinh ra khi duyệt đặt phòng. Trong luồng trực tuyến, người thuê tải giấy tờ và vẽ chữ ký xác nhận trước khi thanh toán cọc.",
+      "cases": [
+        "Lập và xem hợp đồng",
+        "Tải giấy tờ của mình",
+        "Ký xác nhận hợp đồng",
+        "Chuyển phòng và giữ lịch sử"
+      ],
+      "actions": [
+        [
+          "Ký xác nhận trực tuyến",
+          "Ghi nhận sự xác nhận của người thuê đối với hợp đồng nháp.",
+          [
+            "Người thuê hoàn tất hai mặt giấy tờ theo yêu cầu.",
+            "Mở nội dung hợp đồng và vẽ chữ ký trên vùng ký.",
+            "Máy chủ kiểm tra chủ sở hữu, trạng thái và dữ liệu ảnh PNG, giới hạn kích thước ảnh 4096 × 4096 điểm ảnh.",
+            "Lưu ảnh chữ ký trong vùng riêng, thời điểm ký và nhật ký; chuyển sang bước đặt cọc."
+          ]
+        ],
+        [
+          "Chuyển phòng",
+          "Chuyển khách sang phòng khác và bảo toàn lịch sử cùng cọc thực nhận.",
+          [
+            "Chọn hợp đồng active và phòng mới còn trống, đủ sức chứa.",
+            "Nhập ngày chuyển, giá thuê mới, cọc mới và phụ phí nếu có.",
+            "Máy chủ khóa hai phòng theo thứ tự mã, kiểm tra hợp đồng và các khoản cần đối soát.",
+            "Kết thúc hợp đồng cũ, tạo hợp đồng mới, liên kết hợp đồng chuyển tiếp và ghi phần cọc đã chuyển bằng giao dịch nội bộ."
+          ]
+        ]
+      ],
+      "rules": "Các trạng thái hợp đồng gồm draft, active, expired, terminated và cancelled. Không cho dùng biểu mẫu quản trị để tùy ý kích hoạt hợp đồng draft hoặc cancelled. Hợp đồng đã chuyển phòng hoặc quyết toán không được kích hoạt lại. Khi mức cọc bằng 0, hoàn tất chữ ký hợp lệ có thể kích hoạt hợp đồng mà không cần giao dịch thanh toán.",
+      "flow": [
+        "Người thuê gửi chữ ký",
+        "Kiểm tra quyền và giấy tờ",
+        "Kiểm tra điều kiện hợp đồng",
+        "Lưu chữ ký và thời điểm ký",
+        "Tiếp tục hoàn tất thủ tục thuê"
+      ],
+      "ui": "Danh sách hợp đồng phân biệt rõ nháp chưa hoàn tất, đang hoạt động và đã hủy. Trang chi tiết trình bày phòng, khách, thời hạn, giá thuê, cọc và lịch sử hóa đơn; quản trị viên có thể tải PDF hợp đồng. Màn hình ký đặt nội dung hợp đồng cạnh vùng chữ ký và hướng dẫn bước tiếp theo. Đây là cơ chế lưu ảnh chữ ký xác nhận, chưa có cơ sở kết luận là dịch vụ chữ ký số được chứng thực.",
+      "route": "/admin/contracts",
+      "view": "admin/contracts/index.blade.php",
+      "source": "app/Http/Controllers/Admin/ContractController.php",
+      "tests": [
+        [
+          "Chữ ký giả định dạng",
+          "Gửi nội dung không phải ảnh PNG hợp lệ.",
+          "Từ chối, không đánh dấu đã ký."
+        ],
+        [
+          "Chuyển sang phòng không đủ chỗ",
+          "Chọn phòng có sức chứa thấp hơn số người.",
+          "Từ chối, hợp đồng cũ giữ nguyên."
+        ]
+      ],
+      "section": "2.6"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "usecase-hoadon",
+    "caption": "Biểu đồ ca sử dụng lập hóa đơn và tính điện nước",
+    "kind": "usecase",
+    "module": {
+      "key": "hoadon",
+      "title": "Lập hóa đơn và tính điện nước",
+      "actor": "Quản trị viên",
+      "tables": [
+        "invoices"
+      ],
+      "intro": "Hóa đơn ghi nhận nghĩa vụ thanh toán của một hợp đồng. Ngoài tiền phòng, hệ thống lưu chỉ số đầu kỳ, cuối kỳ, lượng sử dụng và thành tiền điện nước. Chức năng lập hóa đơn hàng loạt gồm bước chọn kỳ và phòng, xem trước kết quả do máy chủ tính, sau đó xác nhận tạo hóa đơn.",
+      "cases": [
+        "Chọn kỳ và phòng lập hóa đơn",
+        "Nhập chỉ số điện nước",
+        "Xem trước tiền phải thu",
+        "Xác nhận lập hóa đơn"
+      ],
+      "actions": [
+        [
+          "Xem trước hóa đơn hàng loạt",
+          "Kiểm tra tiền phải thu trước khi tạo công nợ.",
+          [
+            "Chọn tháng, chi nhánh và hạn thanh toán.",
+            "Nhập chỉ số mới, chọn các phòng cần lập hóa đơn.",
+            "Máy chủ kiểm tra chỉ số mới không nhỏ hơn chỉ số cũ và chỉ số cũ khớp kỳ trước.",
+            "Tính tiền theo giá hợp đồng và dịch vụ hoạt động, lưu bản xem trước trong phiên trong 20 phút."
+          ]
+        ],
+        [
+          "Xác nhận hóa đơn",
+          "Ghi các hóa đơn có kết quả trùng bản đã xem trước.",
+          [
+            "Gửi mã bản xem trước từ cùng phiên làm việc.",
+            "Khóa các phòng và hợp đồng được chọn.",
+            "Tính lại và kiểm tra chưa có hóa đơn trùng kỳ; nếu dữ liệu hoặc giá thay đổi thì yêu cầu xem trước lại.",
+            "Tạo hóa đơn trong giao dịch và xóa bản xem trước đã dùng."
+          ]
+        ]
+      ],
+      "rules": "Tiền điện bằng lượng điện sử dụng nhân đơn giá, tiền nước tương tự; kết quả thành tiền được làm tròn về số nguyên đồng. Tiền phòng trong luồng hàng tháng lấy trọn giá monthly_price, không tự chia ngày. Phí cố định chỉ lấy từ dịch vụ và liên kết dịch vụ đang bật. Hệ thống không cho lập hóa đơn tháng mới cho hợp đồng đã quyết toán.",
+      "flow": [
+        "Chọn kỳ và nhập chỉ số",
+        "Gửi yêu cầu xem trước",
+        "Tính tiền phòng và điện nước",
+        "Lưu tạm bản xem trước",
+        "Tính lại khi xác nhận lưu"
+      ],
+      "ui": "Bảng lập hóa đơn hàng loạt gồm ô chọn phòng, chỉ số cũ và mới của điện nước, giá áp dụng và tổng tiền dự kiến. Trang xem trước tách các khoản phí để quản trị viên kiểm tra. Trang chi tiết hóa đơn của cả quản trị viên và người thuê dùng chỉ số cùng số tiền đã lưu, tránh làm thay đổi cách hiểu hóa đơn cũ khi biểu phí hiện tại đã đổi.",
+      "route": "/admin/billing/bulk",
+      "view": "admin/billing/index.blade.php",
+      "source": "app/Services/InvoiceCalculationService.php",
+      "tests": [
+        [
+          "Đơn giá đổi sau xem trước",
+          "Đổi biểu phí giữa xem trước và xác nhận.",
+          "Không ghi một phần; yêu cầu xem trước lại."
+        ],
+        [
+          "Chỉ số giảm",
+          "Nhập điện mới nhỏ hơn điện cũ.",
+          "Hiển thị lỗi, không tạo hóa đơn."
+        ]
+      ],
+      "section": "2.7"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "tuan-tu-hoadon",
+    "caption": "Biểu đồ tuần tự lập hóa đơn và tính điện nước",
+    "kind": "sequence",
+    "module": {
+      "key": "hoadon",
+      "title": "Lập hóa đơn và tính điện nước",
+      "actor": "Quản trị viên",
+      "tables": [
+        "invoices"
+      ],
+      "intro": "Hóa đơn ghi nhận nghĩa vụ thanh toán của một hợp đồng. Ngoài tiền phòng, hệ thống lưu chỉ số đầu kỳ, cuối kỳ, lượng sử dụng và thành tiền điện nước. Chức năng lập hóa đơn hàng loạt gồm bước chọn kỳ và phòng, xem trước kết quả do máy chủ tính, sau đó xác nhận tạo hóa đơn.",
+      "cases": [
+        "Chọn kỳ và phòng lập hóa đơn",
+        "Nhập chỉ số điện nước",
+        "Xem trước tiền phải thu",
+        "Xác nhận lập hóa đơn"
+      ],
+      "actions": [
+        [
+          "Xem trước hóa đơn hàng loạt",
+          "Kiểm tra tiền phải thu trước khi tạo công nợ.",
+          [
+            "Chọn tháng, chi nhánh và hạn thanh toán.",
+            "Nhập chỉ số mới, chọn các phòng cần lập hóa đơn.",
+            "Máy chủ kiểm tra chỉ số mới không nhỏ hơn chỉ số cũ và chỉ số cũ khớp kỳ trước.",
+            "Tính tiền theo giá hợp đồng và dịch vụ hoạt động, lưu bản xem trước trong phiên trong 20 phút."
+          ]
+        ],
+        [
+          "Xác nhận hóa đơn",
+          "Ghi các hóa đơn có kết quả trùng bản đã xem trước.",
+          [
+            "Gửi mã bản xem trước từ cùng phiên làm việc.",
+            "Khóa các phòng và hợp đồng được chọn.",
+            "Tính lại và kiểm tra chưa có hóa đơn trùng kỳ; nếu dữ liệu hoặc giá thay đổi thì yêu cầu xem trước lại.",
+            "Tạo hóa đơn trong giao dịch và xóa bản xem trước đã dùng."
+          ]
+        ]
+      ],
+      "rules": "Tiền điện bằng lượng điện sử dụng nhân đơn giá, tiền nước tương tự; kết quả thành tiền được làm tròn về số nguyên đồng. Tiền phòng trong luồng hàng tháng lấy trọn giá monthly_price, không tự chia ngày. Phí cố định chỉ lấy từ dịch vụ và liên kết dịch vụ đang bật. Hệ thống không cho lập hóa đơn tháng mới cho hợp đồng đã quyết toán.",
+      "flow": [
+        "Chọn kỳ và nhập chỉ số",
+        "Gửi yêu cầu xem trước",
+        "Tính tiền phòng và điện nước",
+        "Lưu tạm bản xem trước",
+        "Tính lại khi xác nhận lưu"
+      ],
+      "ui": "Bảng lập hóa đơn hàng loạt gồm ô chọn phòng, chỉ số cũ và mới của điện nước, giá áp dụng và tổng tiền dự kiến. Trang xem trước tách các khoản phí để quản trị viên kiểm tra. Trang chi tiết hóa đơn của cả quản trị viên và người thuê dùng chỉ số cùng số tiền đã lưu, tránh làm thay đổi cách hiểu hóa đơn cũ khi biểu phí hiện tại đã đổi.",
+      "route": "/admin/billing/bulk",
+      "view": "admin/billing/index.blade.php",
+      "source": "app/Services/InvoiceCalculationService.php",
+      "tests": [
+        [
+          "Đơn giá đổi sau xem trước",
+          "Đổi biểu phí giữa xem trước và xác nhận.",
+          "Không ghi một phần; yêu cầu xem trước lại."
+        ],
+        [
+          "Chỉ số giảm",
+          "Nhập điện mới nhỏ hơn điện cũ.",
+          "Hiển thị lỗi, không tạo hóa đơn."
+        ]
+      ],
+      "section": "2.7"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "usecase-thanhtoan",
+    "caption": "Biểu đồ ca sử dụng thu tiền và đối soát thanh toán",
+    "kind": "usecase",
+    "module": {
+      "key": "thanhtoan",
+      "title": "Thu tiền và đối soát thanh toán",
+      "actor": "Người thuê và quản trị viên",
+      "tables": [
+        "payments",
+        "payment_orders",
+        "payment_resolutions"
+      ],
+      "intro": "Một hóa đơn có thể có nhiều khoản thu. Thanh toán trực tuyến sử dụng đơn thanh toán riêng, liên kết tới hóa đơn và chứa mã đơn duy nhất. Máy chủ chỉ ghi nhận giao dịch từ webhook đã xác minh chữ ký. Các khoản đến muộn, trả thừa hoặc gắn với hóa đơn đã vô hiệu được giữ lịch sử và đưa vào đối soát.",
+      "cases": [
+        "Tạo liên kết thanh toán",
+        "Xem kết quả thanh toán",
+        "Ghi nhận phiếu thu",
+        "Đối soát và ghi nhận hoàn"
+      ],
+      "actions": [
+        [
+          "Thanh toán qua PayOS",
+          "Thanh toán đúng số dư còn thiếu của hóa đơn.",
+          [
+            "Người thuê mở hóa đơn của mình và chọn thanh toán.",
+            "Máy chủ kiểm tra quyền, trạng thái và số dư rồi tạo hoặc dùng lại đơn thanh toán đang chờ có cùng số tiền.",
+            "Khách thực hiện thanh toán tại trang PayOS.",
+            "Webhook hợp lệ được đối chiếu bằng order_code; dịch vụ ghi phiếu thu, cập nhật công nợ và xử lý điều kiện kích hoạt hợp đồng nếu là tiền cọc."
+          ]
+        ],
+        [
+          "Đối soát khoản thu",
+          "Xử lý khoản cần kiểm tra và lưu bằng chứng hoàn tiền.",
+          [
+            "Admin mở danh sách phiếu thu requires_review.",
+            "Chọn giữ lại có lý do hoặc ghi nhận số tiền đã hoàn.",
+            "Nếu hoàn tiền, nhập mã tham chiếu và tải chứng từ; máy chủ kiểm tra giới hạn có thể hoàn.",
+            "Lưu kết quả một lần, cập nhật tiền hoàn trên hóa đơn và giữ nguyên phiếu thu gốc."
+          ]
+        ]
+      ],
+      "rules": "Trang return URL chỉ hiển thị kết quả, không được dùng làm căn cứ trừ nợ. gateway_reference là khóa duy nhất để cùng một giao dịch được gửi lại không sinh thêm phiếu thu. Kích hoạt hợp đồng đặt phòng cần đủ cọc, có chữ ký, yêu cầu còn hạn và phòng vẫn được giữ hợp lệ. Chức năng hoàn trong ứng dụng ghi nhận giao dịch đã thực hiện bên ngoài, không tự chuyển tiền ngân hàng.",
+      "flow": [
+        "Gửi kết quả thanh toán",
+        "Kiểm tra xác thực và mã đơn",
+        "Đối chiếu hóa đơn liên quan",
+        "Kiểm tra giao dịch đã ghi",
+        "Lưu phiếu thu và cập nhật nợ"
+      ],
+      "ui": "Chi tiết hóa đơn hiển thị tổng phải thu, đã thu, đã hoàn, số còn nợ và lịch sử thanh toán. Mục đối soát cung cấp trạng thái cần kiểm tra, thông tin giao dịch, lý do và chứng từ riêng tư. Trang quay về từ PayOS chỉ thông báo trạng thái đã xác nhận bởi máy chủ, tránh khẳng định đã thu khi chưa có webhook hợp lệ.",
+      "route": "/admin/payment-reviews",
+      "view": "admin/payment-reviews/index.blade.php",
+      "source": "app/Services/InvoicePaymentService.php",
+      "tests": [
+        [
+          "Webhook lặp",
+          "Gửi lại cùng một mã giao dịch hợp lệ.",
+          "Chỉ có một phiếu thu."
+        ],
+        [
+          "Return URL bị sửa",
+          "Mở trang success với mã đơn chưa thanh toán.",
+          "Công nợ không thay đổi."
+        ]
+      ],
+      "section": "2.8"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "tuan-tu-thanhtoan",
+    "caption": "Biểu đồ tuần tự thu tiền và đối soát thanh toán",
+    "kind": "sequence",
+    "module": {
+      "key": "thanhtoan",
+      "title": "Thu tiền và đối soát thanh toán",
+      "actor": "Người thuê và quản trị viên",
+      "tables": [
+        "payments",
+        "payment_orders",
+        "payment_resolutions"
+      ],
+      "intro": "Một hóa đơn có thể có nhiều khoản thu. Thanh toán trực tuyến sử dụng đơn thanh toán riêng, liên kết tới hóa đơn và chứa mã đơn duy nhất. Máy chủ chỉ ghi nhận giao dịch từ webhook đã xác minh chữ ký. Các khoản đến muộn, trả thừa hoặc gắn với hóa đơn đã vô hiệu được giữ lịch sử và đưa vào đối soát.",
+      "cases": [
+        "Tạo liên kết thanh toán",
+        "Xem kết quả thanh toán",
+        "Ghi nhận phiếu thu",
+        "Đối soát và ghi nhận hoàn"
+      ],
+      "actions": [
+        [
+          "Thanh toán qua PayOS",
+          "Thanh toán đúng số dư còn thiếu của hóa đơn.",
+          [
+            "Người thuê mở hóa đơn của mình và chọn thanh toán.",
+            "Máy chủ kiểm tra quyền, trạng thái và số dư rồi tạo hoặc dùng lại đơn thanh toán đang chờ có cùng số tiền.",
+            "Khách thực hiện thanh toán tại trang PayOS.",
+            "Webhook hợp lệ được đối chiếu bằng order_code; dịch vụ ghi phiếu thu, cập nhật công nợ và xử lý điều kiện kích hoạt hợp đồng nếu là tiền cọc."
+          ]
+        ],
+        [
+          "Đối soát khoản thu",
+          "Xử lý khoản cần kiểm tra và lưu bằng chứng hoàn tiền.",
+          [
+            "Admin mở danh sách phiếu thu requires_review.",
+            "Chọn giữ lại có lý do hoặc ghi nhận số tiền đã hoàn.",
+            "Nếu hoàn tiền, nhập mã tham chiếu và tải chứng từ; máy chủ kiểm tra giới hạn có thể hoàn.",
+            "Lưu kết quả một lần, cập nhật tiền hoàn trên hóa đơn và giữ nguyên phiếu thu gốc."
+          ]
+        ]
+      ],
+      "rules": "Trang return URL chỉ hiển thị kết quả, không được dùng làm căn cứ trừ nợ. gateway_reference là khóa duy nhất để cùng một giao dịch được gửi lại không sinh thêm phiếu thu. Kích hoạt hợp đồng đặt phòng cần đủ cọc, có chữ ký, yêu cầu còn hạn và phòng vẫn được giữ hợp lệ. Chức năng hoàn trong ứng dụng ghi nhận giao dịch đã thực hiện bên ngoài, không tự chuyển tiền ngân hàng.",
+      "flow": [
+        "Gửi kết quả thanh toán",
+        "Kiểm tra xác thực và mã đơn",
+        "Đối chiếu hóa đơn liên quan",
+        "Kiểm tra giao dịch đã ghi",
+        "Lưu phiếu thu và cập nhật nợ"
+      ],
+      "ui": "Chi tiết hóa đơn hiển thị tổng phải thu, đã thu, đã hoàn, số còn nợ và lịch sử thanh toán. Mục đối soát cung cấp trạng thái cần kiểm tra, thông tin giao dịch, lý do và chứng từ riêng tư. Trang quay về từ PayOS chỉ thông báo trạng thái đã xác nhận bởi máy chủ, tránh khẳng định đã thu khi chưa có webhook hợp lệ.",
+      "route": "/admin/payment-reviews",
+      "view": "admin/payment-reviews/index.blade.php",
+      "source": "app/Services/InvoicePaymentService.php",
+      "tests": [
+        [
+          "Webhook lặp",
+          "Gửi lại cùng một mã giao dịch hợp lệ.",
+          "Chỉ có một phiếu thu."
+        ],
+        [
+          "Return URL bị sửa",
+          "Mở trang success với mã đơn chưa thanh toán.",
+          "Công nợ không thay đổi."
+        ]
+      ],
+      "section": "2.8"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "usecase-quyettoan",
+    "caption": "Biểu đồ ca sử dụng quyết toán trả phòng và hoàn cọc",
+    "kind": "usecase",
+    "module": {
+      "key": "quyettoan",
+      "title": "Quyết toán trả phòng và hoàn cọc",
+      "actor": "Quản trị viên",
+      "tables": [
+        "contract_settlements"
+      ],
+      "intro": "Quyết toán tập hợp công nợ còn lại, tiền phòng cuối kỳ, điện nước chốt, hư hỏng và phụ phí khi người thuê trả phòng. Hệ thống xác định cọc đang giữ có thể dùng để bù nợ, số còn phải thu và nghĩa vụ hoàn cọc. Kết quả chốt được lưu thành biên bản để truy lại cách tính.",
+      "cases": [
+        "Nhập thông tin trả phòng",
+        "Xem trước quyết toán",
+        "Chốt công nợ và trả phòng",
+        "Xác nhận hoàn cọc"
+      ],
+      "actions": [
+        [
+          "Chốt quyết toán",
+          "Kết thúc hợp đồng với số liệu công nợ đã được kiểm tra.",
+          [
+            "Mở hợp đồng active và chọn quyết toán.",
+            "Nhập ngày trả phòng không vượt hôm nay, chỉ số chốt, hư hỏng, phụ phí và biên bản bàn giao.",
+            "Xem trước các khoản phải thu, cọc bù nợ, số phải hoàn và số thu thêm.",
+            "Xác nhận; máy chủ khóa dữ liệu, tính lại, tạo hóa đơn settlement, phân bổ cọc và chuyển hợp đồng sang terminated."
+          ]
+        ],
+        [
+          "Ghi nhận hoàn cọc",
+          "Xác nhận nghĩa vụ hoàn đã được thực hiện.",
+          [
+            "Mở biên bản có refund_due lớn hơn 0.",
+            "Nhập mã tham chiếu và chứng từ hoàn.",
+            "Máy chủ kiểm tra biên bản chưa được xác nhận hoàn.",
+            "Ghi thời điểm, người thực hiện và chứng từ; không lặp lại khoản hoàn."
+          ]
+        ]
+      ],
+      "rules": "Nếu tháng trả phòng chưa có hóa đơn tháng, tiền phòng được tính từ ngày bắt đầu ở trong tháng đến ngày trả phòng, bao gồm ngày trả, chia số ngày của tháng. Nếu đã có hóa đơn tháng, không lập lại tiền phòng và phí cố định. Cọc được bù vào nợ cũ trước rồi đến hóa đơn chốt. Phí đã quyết toán bị khóa nhưng công nợ còn lại vẫn có thể được thu.",
+      "flow": [
+        "Nhập thông tin trả phòng",
+        "Tính nợ và cọc có thể dùng",
+        "Kiểm tra lại khi xác nhận",
+        "Lưu quyết toán và bù trừ cọc",
+        "Kết thúc thuê và cập nhật phòng"
+      ],
+      "ui": "Biểu mẫu quyết toán chia nhóm chỉ số điện nước, chi phí bổ sung, cọc đang giữ và nội dung bàn giao. Bản xem trước làm rõ nguồn công nợ và số cọc phân bổ. Trang biên bản thể hiện nghĩa vụ hoàn tách khỏi trạng thái đã hoàn; người thuê xem được thông tin quyết toán trong chi tiết hợp đồng của mình.",
+      "route": "/admin/contracts/{contract}/checkout",
+      "view": "admin/settlements/create.blade.php",
+      "source": "app/Services/ContractSettlementService.php",
+      "tests": [
+        [
+          "Quyết toán hai lần",
+          "Gửi xác nhận lần hai cho hợp đồng đã chốt.",
+          "Từ chối, không tạo biên bản thứ hai."
+        ],
+        [
+          "Tháng đã lập hóa đơn",
+          "Quyết toán tháng đã có hóa đơn monthly.",
+          "Không tính lại tiền phòng và phí cố định."
+        ]
+      ],
+      "section": "2.9"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "tuan-tu-quyettoan",
+    "caption": "Biểu đồ tuần tự quyết toán trả phòng và hoàn cọc",
+    "kind": "sequence",
+    "module": {
+      "key": "quyettoan",
+      "title": "Quyết toán trả phòng và hoàn cọc",
+      "actor": "Quản trị viên",
+      "tables": [
+        "contract_settlements"
+      ],
+      "intro": "Quyết toán tập hợp công nợ còn lại, tiền phòng cuối kỳ, điện nước chốt, hư hỏng và phụ phí khi người thuê trả phòng. Hệ thống xác định cọc đang giữ có thể dùng để bù nợ, số còn phải thu và nghĩa vụ hoàn cọc. Kết quả chốt được lưu thành biên bản để truy lại cách tính.",
+      "cases": [
+        "Nhập thông tin trả phòng",
+        "Xem trước quyết toán",
+        "Chốt công nợ và trả phòng",
+        "Xác nhận hoàn cọc"
+      ],
+      "actions": [
+        [
+          "Chốt quyết toán",
+          "Kết thúc hợp đồng với số liệu công nợ đã được kiểm tra.",
+          [
+            "Mở hợp đồng active và chọn quyết toán.",
+            "Nhập ngày trả phòng không vượt hôm nay, chỉ số chốt, hư hỏng, phụ phí và biên bản bàn giao.",
+            "Xem trước các khoản phải thu, cọc bù nợ, số phải hoàn và số thu thêm.",
+            "Xác nhận; máy chủ khóa dữ liệu, tính lại, tạo hóa đơn settlement, phân bổ cọc và chuyển hợp đồng sang terminated."
+          ]
+        ],
+        [
+          "Ghi nhận hoàn cọc",
+          "Xác nhận nghĩa vụ hoàn đã được thực hiện.",
+          [
+            "Mở biên bản có refund_due lớn hơn 0.",
+            "Nhập mã tham chiếu và chứng từ hoàn.",
+            "Máy chủ kiểm tra biên bản chưa được xác nhận hoàn.",
+            "Ghi thời điểm, người thực hiện và chứng từ; không lặp lại khoản hoàn."
+          ]
+        ]
+      ],
+      "rules": "Nếu tháng trả phòng chưa có hóa đơn tháng, tiền phòng được tính từ ngày bắt đầu ở trong tháng đến ngày trả phòng, bao gồm ngày trả, chia số ngày của tháng. Nếu đã có hóa đơn tháng, không lập lại tiền phòng và phí cố định. Cọc được bù vào nợ cũ trước rồi đến hóa đơn chốt. Phí đã quyết toán bị khóa nhưng công nợ còn lại vẫn có thể được thu.",
+      "flow": [
+        "Nhập thông tin trả phòng",
+        "Tính nợ và cọc có thể dùng",
+        "Kiểm tra lại khi xác nhận",
+        "Lưu quyết toán và bù trừ cọc",
+        "Kết thúc thuê và cập nhật phòng"
+      ],
+      "ui": "Biểu mẫu quyết toán chia nhóm chỉ số điện nước, chi phí bổ sung, cọc đang giữ và nội dung bàn giao. Bản xem trước làm rõ nguồn công nợ và số cọc phân bổ. Trang biên bản thể hiện nghĩa vụ hoàn tách khỏi trạng thái đã hoàn; người thuê xem được thông tin quyết toán trong chi tiết hợp đồng của mình.",
+      "route": "/admin/contracts/{contract}/checkout",
+      "view": "admin/settlements/create.blade.php",
+      "source": "app/Services/ContractSettlementService.php",
+      "tests": [
+        [
+          "Quyết toán hai lần",
+          "Gửi xác nhận lần hai cho hợp đồng đã chốt.",
+          "Từ chối, không tạo biên bản thứ hai."
+        ],
+        [
+          "Tháng đã lập hóa đơn",
+          "Quyết toán tháng đã có hóa đơn monthly.",
+          "Không tính lại tiền phòng và phí cố định."
+        ]
+      ],
+      "section": "2.9"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "usecase-suco",
+    "caption": "Biểu đồ ca sử dụng quản lý báo cáo sự cố",
+    "kind": "usecase",
+    "module": {
+      "key": "suco",
+      "title": "Quản lý báo cáo sự cố",
+      "actor": "Người thuê và quản trị viên",
+      "tables": [
+        "maintenance_tickets"
+      ],
+      "intro": "Báo cáo sự cố kết nối yêu cầu hỗ trợ của người thuê với công việc xử lý của người quản lý. Phiếu gắn với hợp đồng, có tiêu đề, mô tả, mức ưu tiên và ảnh minh họa tùy chọn. Quản trị viên theo dõi danh sách, phản hồi và thay đổi trạng thái xử lý.",
+      "cases": [
+        "Gửi sự cố của phòng thuê",
+        "Xem tiến độ phiếu của mình",
+        "Phản hồi yêu cầu hỗ trợ",
+        "Cập nhật trạng thái xử lý"
+      ],
+      "actions": [
+        [
+          "Gửi phiếu sự cố",
+          "Ghi nhận yêu cầu sửa chữa từ người thuê hiện có hợp đồng.",
+          [
+            "Người thuê mở mục Sự cố và chọn tạo phiếu.",
+            "Nhập tiêu đề, mô tả, mức ưu tiên và ảnh nếu có.",
+            "Máy chủ lấy hợp đồng active của người đang đăng nhập; ảnh được giới hạn 5 MB và định dạng cho phép.",
+            "Lưu phiếu và tạo thông báo cho quản trị viên theo cấu hình."
+          ]
+        ],
+        [
+          "Xử lý phiếu",
+          "Cập nhật tiến độ và phản hồi cho người thuê.",
+          [
+            "Admin mở phiếu và kiểm tra phòng, khách cùng nội dung sự cố.",
+            "Chọn trạng thái pending, in_progress, done hoặc cancelled.",
+            "Nhập nội dung phản hồi và lưu.",
+            "Khi chuyển sang done lần đầu từ trạng thái khác, lưu thời điểm resolved_at."
+          ]
+        ]
+      ],
+      "rules": "Người không có hợp đồng active không được tạo phiếu mới. Các trang người thuê lọc phiếu qua quan hệ contract.tenant.user_id và kiểm tra quyền khi xem chi tiết. Không mô tả tính năng phân công kỹ thuật viên hoặc quản lý vật tư sửa chữa vì chưa có luồng tương ứng trong mã nguồn.",
+      "flow": [
+        "Người thuê gửi báo sự cố",
+        "Xác định hợp đồng còn hiệu lực",
+        "Kiểm tra nội dung và ảnh",
+        "Lưu phiếu báo sự cố",
+        "Thông báo kết quả tiếp nhận"
+      ],
+      "ui": "Danh sách phiếu thể hiện tiêu đề, phòng, người gửi, mức ưu tiên và trạng thái. Màn hình người thuê tập trung vào việc gửi và theo dõi; màn hình quản trị tập trung vào phản hồi và cập nhật tiến độ. Chi tiết phiếu đặt nội dung mô tả và ảnh cạnh thông tin hợp đồng để tránh xử lý nhầm phòng.",
+      "route": "/admin/maintenance-tickets",
+      "view": "admin/maintenance-tickets/index.blade.php",
+      "source": "app/Http/Controllers/Tenant/MaintenanceTicketController.php",
+      "tests": [
+        [
+          "Không có hợp đồng active",
+          "Người thuê không có hợp đồng active gửi phiếu.",
+          "Bị từ chối tạo phiếu."
+        ],
+        [
+          "Hoàn thành xử lý",
+          "Admin chuyển phiếu sang done.",
+          "Trạng thái và thời điểm xử lý được lưu."
+        ]
+      ],
+      "section": "2.10"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "tuan-tu-suco",
+    "caption": "Biểu đồ tuần tự quản lý báo cáo sự cố",
+    "kind": "sequence",
+    "module": {
+      "key": "suco",
+      "title": "Quản lý báo cáo sự cố",
+      "actor": "Người thuê và quản trị viên",
+      "tables": [
+        "maintenance_tickets"
+      ],
+      "intro": "Báo cáo sự cố kết nối yêu cầu hỗ trợ của người thuê với công việc xử lý của người quản lý. Phiếu gắn với hợp đồng, có tiêu đề, mô tả, mức ưu tiên và ảnh minh họa tùy chọn. Quản trị viên theo dõi danh sách, phản hồi và thay đổi trạng thái xử lý.",
+      "cases": [
+        "Gửi sự cố của phòng thuê",
+        "Xem tiến độ phiếu của mình",
+        "Phản hồi yêu cầu hỗ trợ",
+        "Cập nhật trạng thái xử lý"
+      ],
+      "actions": [
+        [
+          "Gửi phiếu sự cố",
+          "Ghi nhận yêu cầu sửa chữa từ người thuê hiện có hợp đồng.",
+          [
+            "Người thuê mở mục Sự cố và chọn tạo phiếu.",
+            "Nhập tiêu đề, mô tả, mức ưu tiên và ảnh nếu có.",
+            "Máy chủ lấy hợp đồng active của người đang đăng nhập; ảnh được giới hạn 5 MB và định dạng cho phép.",
+            "Lưu phiếu và tạo thông báo cho quản trị viên theo cấu hình."
+          ]
+        ],
+        [
+          "Xử lý phiếu",
+          "Cập nhật tiến độ và phản hồi cho người thuê.",
+          [
+            "Admin mở phiếu và kiểm tra phòng, khách cùng nội dung sự cố.",
+            "Chọn trạng thái pending, in_progress, done hoặc cancelled.",
+            "Nhập nội dung phản hồi và lưu.",
+            "Khi chuyển sang done lần đầu từ trạng thái khác, lưu thời điểm resolved_at."
+          ]
+        ]
+      ],
+      "rules": "Người không có hợp đồng active không được tạo phiếu mới. Các trang người thuê lọc phiếu qua quan hệ contract.tenant.user_id và kiểm tra quyền khi xem chi tiết. Không mô tả tính năng phân công kỹ thuật viên hoặc quản lý vật tư sửa chữa vì chưa có luồng tương ứng trong mã nguồn.",
+      "flow": [
+        "Người thuê gửi báo sự cố",
+        "Xác định hợp đồng còn hiệu lực",
+        "Kiểm tra nội dung và ảnh",
+        "Lưu phiếu báo sự cố",
+        "Thông báo kết quả tiếp nhận"
+      ],
+      "ui": "Danh sách phiếu thể hiện tiêu đề, phòng, người gửi, mức ưu tiên và trạng thái. Màn hình người thuê tập trung vào việc gửi và theo dõi; màn hình quản trị tập trung vào phản hồi và cập nhật tiến độ. Chi tiết phiếu đặt nội dung mô tả và ảnh cạnh thông tin hợp đồng để tránh xử lý nhầm phòng.",
+      "route": "/admin/maintenance-tickets",
+      "view": "admin/maintenance-tickets/index.blade.php",
+      "source": "app/Http/Controllers/Tenant/MaintenanceTicketController.php",
+      "tests": [
+        [
+          "Không có hợp đồng active",
+          "Người thuê không có hợp đồng active gửi phiếu.",
+          "Bị từ chối tạo phiếu."
+        ],
+        [
+          "Hoàn thành xử lý",
+          "Admin chuyển phiếu sang done.",
+          "Trạng thái và thời điểm xử lý được lưu."
+        ]
+      ],
+      "section": "2.10"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "usecase-thongbao",
+    "caption": "Biểu đồ ca sử dụng quản lý thông báo và nhắc hạn",
+    "kind": "usecase",
+    "module": {
+      "key": "thongbao",
+      "title": "Quản lý thông báo và nhắc hạn",
+      "actor": "Quản trị viên và người thuê",
+      "tables": [
+        "announcements",
+        "notifications",
+        "reminder_deliveries"
+      ],
+      "intro": "Thông báo chung lưu nội dung áp dụng toàn hệ thống hoặc một chi nhánh; thông báo cá nhân ghi nhận các sự kiện như hóa đơn, sự cố và đặt phòng. Dịch vụ nhắc hạn tạo thông báo trong hệ thống khi hóa đơn gần hạn, quá hạn hoặc hợp đồng sắp kết thúc, đồng thời lưu khóa gửi để tránh nhắc trùng.",
+      "cases": [
+        "Soạn thông báo chung",
+        "Đọc thông báo cá nhân",
+        "Cấu hình nhắc hạn",
+        "Theo dõi lịch sử gửi nhắc"
+      ],
+      "actions": [
+        [
+          "Soạn thông báo",
+          "Công bố nội dung chung hoặc nội dung cho một chi nhánh.",
+          [
+            "Admin nhập tiêu đề và nội dung.",
+            "Chọn chi nhánh hoặc để trống cho toàn hệ thống; chọn loại và ghim nếu cần.",
+            "Chọn đăng ngay hoặc lưu nháp.",
+            "Máy chủ kiểm tra dữ liệu, lưu published_at khi đăng ngay và trả về danh sách."
+          ]
+        ],
+        [
+          "Gửi nhắc hạn",
+          "Nhắc đúng đối tượng theo khoảng thời gian cấu hình.",
+          [
+            "Tác vụ lịch hoặc admin gọi chức năng gửi nhắc.",
+            "Lọc hóa đơn còn nợ, chưa vô hiệu và hợp đồng nằm trong khoảng sắp hết hạn.",
+            "Tạo delivery_key theo người nhận, loại, đối tượng và chu kỳ.",
+            "Chỉ tạo thông báo khi khóa chưa tồn tại; lưu thời điểm gửi để đối chiếu."
+          ]
+        ]
+      ],
+      "rules": "Lịch gửi nhắc được khai báo lúc 08:00 theo múi giờ cấu hình; mã nguồn chưa chứng minh máy chủ đã bật scheduler. Nhắc hóa đơn gửi người thuê; nhắc hợp đồng gửi người thuê và admin. Khi nghiệm thu cần kiểm tra riêng việc ẩn thông báo nháp vì truy vấn dashboard người thuê hiện chưa lọc published_at.",
+      "flow": [
+        "Đến lịch gửi nhắc tự động",
+        "Tìm hóa đơn còn nợ",
+        "Kiểm tra lần gửi trong kỳ",
+        "Lưu lịch sử gửi nhắc",
+        "Tạo thông báo cho đúng người"
+      ],
+      "ui": "Khu quản trị có danh sách thông báo, biểu mẫu soạn và trang cấu hình nhắc hạn. Người dùng mở biểu tượng thông báo để xem nội dung và đánh dấu đã đọc. Đường dẫn trong thông báo đặt phòng được kiểm tra quyền sở hữu trước khi mở; trạng thái không còn phù hợp phải có thông điệp rõ để khách biết bước tiếp theo.",
+      "route": "/admin/reminders",
+      "view": "admin/reminders/index.blade.php",
+      "source": "app/Services/RentalReminderService.php",
+      "tests": [
+        [
+          "Chống nhắc trùng",
+          "Chạy dịch vụ hai lần trong cùng chu kỳ.",
+          "Không tạo thêm thông báo trùng."
+        ],
+        [
+          "Hóa đơn đã trả",
+          "Chạy nhắc với hóa đơn không còn nợ.",
+          "Không tạo nhắc nợ cho hóa đơn đó."
+        ]
+      ],
+      "section": "2.11"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "tuan-tu-thongbao",
+    "caption": "Biểu đồ tuần tự quản lý thông báo và nhắc hạn",
+    "kind": "sequence",
+    "module": {
+      "key": "thongbao",
+      "title": "Quản lý thông báo và nhắc hạn",
+      "actor": "Quản trị viên và người thuê",
+      "tables": [
+        "announcements",
+        "notifications",
+        "reminder_deliveries"
+      ],
+      "intro": "Thông báo chung lưu nội dung áp dụng toàn hệ thống hoặc một chi nhánh; thông báo cá nhân ghi nhận các sự kiện như hóa đơn, sự cố và đặt phòng. Dịch vụ nhắc hạn tạo thông báo trong hệ thống khi hóa đơn gần hạn, quá hạn hoặc hợp đồng sắp kết thúc, đồng thời lưu khóa gửi để tránh nhắc trùng.",
+      "cases": [
+        "Soạn thông báo chung",
+        "Đọc thông báo cá nhân",
+        "Cấu hình nhắc hạn",
+        "Theo dõi lịch sử gửi nhắc"
+      ],
+      "actions": [
+        [
+          "Soạn thông báo",
+          "Công bố nội dung chung hoặc nội dung cho một chi nhánh.",
+          [
+            "Admin nhập tiêu đề và nội dung.",
+            "Chọn chi nhánh hoặc để trống cho toàn hệ thống; chọn loại và ghim nếu cần.",
+            "Chọn đăng ngay hoặc lưu nháp.",
+            "Máy chủ kiểm tra dữ liệu, lưu published_at khi đăng ngay và trả về danh sách."
+          ]
+        ],
+        [
+          "Gửi nhắc hạn",
+          "Nhắc đúng đối tượng theo khoảng thời gian cấu hình.",
+          [
+            "Tác vụ lịch hoặc admin gọi chức năng gửi nhắc.",
+            "Lọc hóa đơn còn nợ, chưa vô hiệu và hợp đồng nằm trong khoảng sắp hết hạn.",
+            "Tạo delivery_key theo người nhận, loại, đối tượng và chu kỳ.",
+            "Chỉ tạo thông báo khi khóa chưa tồn tại; lưu thời điểm gửi để đối chiếu."
+          ]
+        ]
+      ],
+      "rules": "Lịch gửi nhắc được khai báo lúc 08:00 theo múi giờ cấu hình; mã nguồn chưa chứng minh máy chủ đã bật scheduler. Nhắc hóa đơn gửi người thuê; nhắc hợp đồng gửi người thuê và admin. Khi nghiệm thu cần kiểm tra riêng việc ẩn thông báo nháp vì truy vấn dashboard người thuê hiện chưa lọc published_at.",
+      "flow": [
+        "Đến lịch gửi nhắc tự động",
+        "Tìm hóa đơn còn nợ",
+        "Kiểm tra lần gửi trong kỳ",
+        "Lưu lịch sử gửi nhắc",
+        "Tạo thông báo cho đúng người"
+      ],
+      "ui": "Khu quản trị có danh sách thông báo, biểu mẫu soạn và trang cấu hình nhắc hạn. Người dùng mở biểu tượng thông báo để xem nội dung và đánh dấu đã đọc. Đường dẫn trong thông báo đặt phòng được kiểm tra quyền sở hữu trước khi mở; trạng thái không còn phù hợp phải có thông điệp rõ để khách biết bước tiếp theo.",
+      "route": "/admin/reminders",
+      "view": "admin/reminders/index.blade.php",
+      "source": "app/Services/RentalReminderService.php",
+      "tests": [
+        [
+          "Chống nhắc trùng",
+          "Chạy dịch vụ hai lần trong cùng chu kỳ.",
+          "Không tạo thêm thông báo trùng."
+        ],
+        [
+          "Hóa đơn đã trả",
+          "Chạy nhắc với hóa đơn không còn nợ.",
+          "Không tạo nhắc nợ cho hóa đơn đó."
+        ]
+      ],
+      "section": "2.11"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "usecase-caidat",
+    "caption": "Biểu đồ ca sử dụng cài đặt hệ thống",
+    "kind": "usecase",
+    "module": {
+      "key": "caidat",
+      "title": "Cài đặt hệ thống",
+      "actor": "Quản trị viên",
+      "tables": [
+        "settings"
+      ],
+      "intro": "Cài đặt hệ thống tập trung thông tin nhận diện trang, thông tin liên hệ, tham số tài chính, lựa chọn thông báo và tài khoản quản trị. Dữ liệu cấu hình được lưu theo khóa và nhóm, giúp các màn hình sử dụng cùng một nguồn thông tin thay vì lặp giá trị cố định.",
+      "cases": [
+        "Sửa thông tin đơn vị vận hành",
+        "Thiết lập hạn hóa đơn",
+        "Bật tắt thông báo",
+        "Cập nhật tài khoản quản trị"
+      ],
+      "actions": [
+        [
+          "Lưu cấu hình chung",
+          "Cập nhật nhận diện và thông tin liên hệ.",
+          [
+            "Mở tab cấu hình chung.",
+            "Nhập tên trang, khẩu hiệu và thông tin liên hệ.",
+            "Máy chủ kiểm tra tên trang bắt buộc và định dạng email nếu có.",
+            "Lưu từng khóa và hiển thị thông báo thành công."
+          ]
+        ],
+        [
+          "Cập nhật tài khoản",
+          "Điều chỉnh thông tin đăng nhập của quản trị viên hiện tại.",
+          [
+            "Mở tab tài khoản và sửa tên hoặc email.",
+            "Nếu đổi mật khẩu, nhập mật khẩu mới và xác nhận.",
+            "Máy chủ kiểm tra email duy nhất và điều kiện mật khẩu.",
+            "Băm mật khẩu khi có thay đổi và lưu tài khoản hiện tại."
+          ]
+        ]
+      ],
+      "rules": "invoice_due_days được giới hạn từ 1 đến 60. Cấu hình có vat_rate và late_fee_rate, nhưng công thức trong InvoiceCalculationService chưa dùng hai giá trị này; vì vậy không mô tả chức năng tự tính thuế hoặc phạt chậm trả như đã hoàn thành. Khóa PayOS lấy từ cấu hình môi trường và không được đưa vào nội dung báo cáo.",
+      "flow": [
+        "Chọn nhóm cài đặt",
+        "Gửi thông tin cần thay đổi",
+        "Kiểm tra từng nhóm thông tin",
+        "Lưu các lựa chọn cài đặt",
+        "Hiển thị cài đặt đã lưu"
+      ],
+      "ui": "Trang cài đặt tổ chức theo tab chung, tài chính, thông báo và tài khoản. Mỗi tab hiển thị đúng nhóm trường, thông báo lỗi nằm gần dữ liệu nhập. Thao tác thay đổi mật khẩu chỉ thực hiện khi người dùng nhập mật khẩu mới; trường trống không được hiểu là xóa mật khẩu hiện có.",
+      "route": "/admin/settings",
+      "view": "admin/settings/index.blade.php",
+      "source": "app/Http/Controllers/Admin/SettingController.php",
+      "tests": [
+        [
+          "Hạn hóa đơn sai biên",
+          "Nhập invoice_due_days bằng 0 hoặc 61.",
+          "Từ chối giá trị ngoài khoảng."
+        ],
+        [
+          "Mật khẩu không khớp",
+          "Nhập xác nhận khác mật khẩu mới.",
+          "Báo lỗi và không đổi mật khẩu."
+        ]
+      ],
+      "section": "2.12"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "tuan-tu-caidat",
+    "caption": "Biểu đồ tuần tự cài đặt hệ thống",
+    "kind": "sequence",
+    "module": {
+      "key": "caidat",
+      "title": "Cài đặt hệ thống",
+      "actor": "Quản trị viên",
+      "tables": [
+        "settings"
+      ],
+      "intro": "Cài đặt hệ thống tập trung thông tin nhận diện trang, thông tin liên hệ, tham số tài chính, lựa chọn thông báo và tài khoản quản trị. Dữ liệu cấu hình được lưu theo khóa và nhóm, giúp các màn hình sử dụng cùng một nguồn thông tin thay vì lặp giá trị cố định.",
+      "cases": [
+        "Sửa thông tin đơn vị vận hành",
+        "Thiết lập hạn hóa đơn",
+        "Bật tắt thông báo",
+        "Cập nhật tài khoản quản trị"
+      ],
+      "actions": [
+        [
+          "Lưu cấu hình chung",
+          "Cập nhật nhận diện và thông tin liên hệ.",
+          [
+            "Mở tab cấu hình chung.",
+            "Nhập tên trang, khẩu hiệu và thông tin liên hệ.",
+            "Máy chủ kiểm tra tên trang bắt buộc và định dạng email nếu có.",
+            "Lưu từng khóa và hiển thị thông báo thành công."
+          ]
+        ],
+        [
+          "Cập nhật tài khoản",
+          "Điều chỉnh thông tin đăng nhập của quản trị viên hiện tại.",
+          [
+            "Mở tab tài khoản và sửa tên hoặc email.",
+            "Nếu đổi mật khẩu, nhập mật khẩu mới và xác nhận.",
+            "Máy chủ kiểm tra email duy nhất và điều kiện mật khẩu.",
+            "Băm mật khẩu khi có thay đổi và lưu tài khoản hiện tại."
+          ]
+        ]
+      ],
+      "rules": "invoice_due_days được giới hạn từ 1 đến 60. Cấu hình có vat_rate và late_fee_rate, nhưng công thức trong InvoiceCalculationService chưa dùng hai giá trị này; vì vậy không mô tả chức năng tự tính thuế hoặc phạt chậm trả như đã hoàn thành. Khóa PayOS lấy từ cấu hình môi trường và không được đưa vào nội dung báo cáo.",
+      "flow": [
+        "Chọn nhóm cài đặt",
+        "Gửi thông tin cần thay đổi",
+        "Kiểm tra từng nhóm thông tin",
+        "Lưu các lựa chọn cài đặt",
+        "Hiển thị cài đặt đã lưu"
+      ],
+      "ui": "Trang cài đặt tổ chức theo tab chung, tài chính, thông báo và tài khoản. Mỗi tab hiển thị đúng nhóm trường, thông báo lỗi nằm gần dữ liệu nhập. Thao tác thay đổi mật khẩu chỉ thực hiện khi người dùng nhập mật khẩu mới; trường trống không được hiểu là xóa mật khẩu hiện có.",
+      "route": "/admin/settings",
+      "view": "admin/settings/index.blade.php",
+      "source": "app/Http/Controllers/Admin/SettingController.php",
+      "tests": [
+        [
+          "Hạn hóa đơn sai biên",
+          "Nhập invoice_due_days bằng 0 hoặc 61.",
+          "Từ chối giá trị ngoài khoảng."
+        ],
+        [
+          "Mật khẩu không khớp",
+          "Nhập xác nhận khác mật khẩu mới.",
+          "Báo lỗi và không đổi mật khẩu."
+        ]
+      ],
+      "section": "2.12"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "usecase-baocao",
+    "caption": "Biểu đồ ca sử dụng tổng quan và báo cáo thu chi",
+    "kind": "usecase",
+    "module": {
+      "key": "baocao",
+      "title": "Tổng quan và báo cáo thu chi",
+      "actor": "Quản trị viên",
+      "tables": [
+        "expenses"
+      ],
+      "intro": "Bảng điều khiển tập hợp số chi nhánh, phòng, phòng đang thuê, khách, công nợ và công việc cần xử lý. Báo cáo tài chính tổng hợp theo ngày thực thu, khoản chi, hoàn tiền và các biến động cọc. Việc tách tiền cọc khỏi khoản thu tiền thuê giúp đọc dòng tiền và kết quả kinh doanh theo đúng ý nghĩa từng khoản.",
+      "cases": [
+        "Xem tổng quan vận hành",
+        "Ghi nhận chi phí",
+        "Lọc báo cáo theo thời gian",
+        "Xuất bảng thu chi"
+      ],
+      "actions": [
+        [
+          "Ghi chi phí",
+          "Theo dõi khoản chi kèm lịch sử và chứng từ.",
+          [
+            "Admin chọn loại chi phí, chi nhánh nếu có, ngày chi và số tiền.",
+            "Tải chứng từ hoặc nhập tham chiếu khi cần.",
+            "Máy chủ kiểm tra dữ liệu và khóa submission_key để chặn gửi lặp.",
+            "Lưu khoản chi; nếu cần hủy, ghi lý do và thời điểm hủy thay vì xóa lịch sử."
+          ]
+        ],
+        [
+          "Xem và xuất báo cáo",
+          "Tổng hợp giao dịch theo thời gian và phạm vi chi nhánh.",
+          [
+            "Chọn khoảng ngày và chi nhánh.",
+            "Hệ thống lấy phiếu thu theo paid_at, chi phí chưa hủy theo spent_on và các khoản hoàn đã ghi nhận.",
+            "Phân loại thu tiền thuê, thu cọc, bù cọc, hoàn và chi phí.",
+            "Hiển thị tổng hợp và xuất bảng dữ liệu; chuyển cọc giữa hợp đồng không tính là tiền mới thu."
+          ]
+        ]
+      ],
+      "rules": "Dashboard cộng paid_amount của hóa đơn tháng theo kỳ hóa đơn, còn báo cáo thu chi dựa trên ngày giao dịch; hai chỉ tiêu có cơ sở thời gian khác nhau. Chỉ tiêu profit trong dịch vụ là khoản thu nghiệp vụ trừ các chi phí và khoản hoàn tương ứng, không được tự gọi là lợi nhuận kế toán đã kiểm toán. Cọc nhận và cọc hoàn được theo dõi riêng.",
+      "flow": [
+        "Chọn thời gian và chi nhánh",
+        "Tìm khoản thu chi và hoàn",
+        "Phân loại tiền thuê và cọc",
+        "Tổng hợp các chỉ tiêu",
+        "Hiển thị hoặc xuất báo cáo"
+      ],
+      "ui": "Dashboard dùng thẻ số liệu, biểu đồ theo tháng và các danh sách gần đây. Trang báo cáo có bộ lọc ngày và chi nhánh, tổng các nhóm tiền và bảng giao dịch chi tiết. Các khoản hủy chi phí vẫn có dấu vết nhưng bị loại khỏi tổng hợp đang có hiệu lực; nút xuất dữ liệu cho phép mang bảng thu chi sang phần mềm bảng tính.",
+      "route": "/admin/reports/finance",
+      "view": "admin/reports/index.blade.php",
+      "source": "app/Services/FinanceReportService.php",
+      "tests": [
+        [
+          "Cọc không thành tiền thuê",
+          "Lọc kỳ có thu cọc và chuyển cọc.",
+          "Cọc tách riêng, chuyển cọc không cộng thu mới."
+        ],
+        [
+          "Hủy chi phí",
+          "Hủy một khoản chi có lý do.",
+          "Giữ lịch sử, loại khoản đó khỏi tổng chi hiệu lực."
+        ]
+      ],
+      "section": "2.13"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "tuan-tu-baocao",
+    "caption": "Biểu đồ tuần tự tổng quan và báo cáo thu chi",
+    "kind": "sequence",
+    "module": {
+      "key": "baocao",
+      "title": "Tổng quan và báo cáo thu chi",
+      "actor": "Quản trị viên",
+      "tables": [
+        "expenses"
+      ],
+      "intro": "Bảng điều khiển tập hợp số chi nhánh, phòng, phòng đang thuê, khách, công nợ và công việc cần xử lý. Báo cáo tài chính tổng hợp theo ngày thực thu, khoản chi, hoàn tiền và các biến động cọc. Việc tách tiền cọc khỏi khoản thu tiền thuê giúp đọc dòng tiền và kết quả kinh doanh theo đúng ý nghĩa từng khoản.",
+      "cases": [
+        "Xem tổng quan vận hành",
+        "Ghi nhận chi phí",
+        "Lọc báo cáo theo thời gian",
+        "Xuất bảng thu chi"
+      ],
+      "actions": [
+        [
+          "Ghi chi phí",
+          "Theo dõi khoản chi kèm lịch sử và chứng từ.",
+          [
+            "Admin chọn loại chi phí, chi nhánh nếu có, ngày chi và số tiền.",
+            "Tải chứng từ hoặc nhập tham chiếu khi cần.",
+            "Máy chủ kiểm tra dữ liệu và khóa submission_key để chặn gửi lặp.",
+            "Lưu khoản chi; nếu cần hủy, ghi lý do và thời điểm hủy thay vì xóa lịch sử."
+          ]
+        ],
+        [
+          "Xem và xuất báo cáo",
+          "Tổng hợp giao dịch theo thời gian và phạm vi chi nhánh.",
+          [
+            "Chọn khoảng ngày và chi nhánh.",
+            "Hệ thống lấy phiếu thu theo paid_at, chi phí chưa hủy theo spent_on và các khoản hoàn đã ghi nhận.",
+            "Phân loại thu tiền thuê, thu cọc, bù cọc, hoàn và chi phí.",
+            "Hiển thị tổng hợp và xuất bảng dữ liệu; chuyển cọc giữa hợp đồng không tính là tiền mới thu."
+          ]
+        ]
+      ],
+      "rules": "Dashboard cộng paid_amount của hóa đơn tháng theo kỳ hóa đơn, còn báo cáo thu chi dựa trên ngày giao dịch; hai chỉ tiêu có cơ sở thời gian khác nhau. Chỉ tiêu profit trong dịch vụ là khoản thu nghiệp vụ trừ các chi phí và khoản hoàn tương ứng, không được tự gọi là lợi nhuận kế toán đã kiểm toán. Cọc nhận và cọc hoàn được theo dõi riêng.",
+      "flow": [
+        "Chọn thời gian và chi nhánh",
+        "Tìm khoản thu chi và hoàn",
+        "Phân loại tiền thuê và cọc",
+        "Tổng hợp các chỉ tiêu",
+        "Hiển thị hoặc xuất báo cáo"
+      ],
+      "ui": "Dashboard dùng thẻ số liệu, biểu đồ theo tháng và các danh sách gần đây. Trang báo cáo có bộ lọc ngày và chi nhánh, tổng các nhóm tiền và bảng giao dịch chi tiết. Các khoản hủy chi phí vẫn có dấu vết nhưng bị loại khỏi tổng hợp đang có hiệu lực; nút xuất dữ liệu cho phép mang bảng thu chi sang phần mềm bảng tính.",
+      "route": "/admin/reports/finance",
+      "view": "admin/reports/index.blade.php",
+      "source": "app/Services/FinanceReportService.php",
+      "tests": [
+        [
+          "Cọc không thành tiền thuê",
+          "Lọc kỳ có thu cọc và chuyển cọc.",
+          "Cọc tách riêng, chuyển cọc không cộng thu mới."
+        ],
+        [
+          "Hủy chi phí",
+          "Hủy một khoản chi có lý do.",
+          "Giữ lịch sử, loại khoản đó khỏi tổng chi hiệu lực."
+        ]
+      ],
+      "section": "2.13"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "usecase-taikhoan",
+    "caption": "Biểu đồ ca sử dụng đăng ký đăng nhập và phân quyền",
+    "kind": "usecase",
+    "module": {
+      "key": "taikhoan",
+      "title": "Đăng ký đăng nhập và phân quyền",
+      "actor": "Khách truy cập và người dùng",
+      "tables": [],
+      "intro": "Tài khoản là điểm vào các khu vực theo vai trò. Khách tự đăng ký nhận vai trò customer để đặt phòng; khi được duyệt, tài khoản chuyển sang tenant để tiếp tục thủ tục và sử dụng cổng người thuê. Vai trò admin được dùng cho khu quản trị, không được cấp qua biểu mẫu đăng ký công khai.",
+      "cases": [
+        "Đăng ký tài khoản khách",
+        "Đăng nhập theo vai trò",
+        "Cập nhật hồ sơ cá nhân",
+        "Đăng xuất khỏi hệ thống"
+      ],
+      "actions": [
+        [
+          "Đăng nhập",
+          "Xác thực tài khoản và mở khu vực phù hợp.",
+          [
+            "Nhập email và mật khẩu.",
+            "LoginRequest thực hiện xác thực và giới hạn thử đăng nhập.",
+            "Đăng nhập thành công thì tái tạo mã phiên.",
+            "Admin vào dashboard quản trị, tenant vào dashboard người thuê, customer vào danh sách yêu cầu đặt thuê."
+          ]
+        ],
+        [
+          "Đăng xuất",
+          "Kết thúc phiên truy cập hiện tại.",
+          [
+            "Người dùng chọn đăng xuất.",
+            "Máy chủ gọi logout cho web guard.",
+            "Hủy phiên và tái tạo token CSRF.",
+            "Chuyển về trang chủ công khai."
+          ]
+        ]
+      ],
+      "rules": "Nhóm route quản trị có auth, verified và role:admin; nhóm người thuê có role:tenant. Mô hình User hiện chưa triển khai MustVerifyEmail, vì vậy không kết luận middleware verified đang buộc mọi tài khoản xác minh email. Truy cập từng hồ sơ thuê còn phải kiểm tra chủ sở hữu.",
+      "flow": [
+        "Gửi email và mật khẩu",
+        "Kiểm tra số lần đăng nhập sai",
+        "Kiểm tra tài khoản hợp lệ",
+        "Tạo lần làm việc mới",
+        "Mở khu vực được cấp quyền"
+      ],
+      "ui": "Màn hình đăng nhập cung cấp email, mật khẩu, lựa chọn ghi nhớ và liên kết khôi phục mật khẩu. Màn hình đăng ký thu thập họ tên, email, điện thoại và mật khẩu theo biểu mẫu hiện có. Thông báo lỗi cần xác định trường sai và giữ dữ liệu được phép nhập lại; mật khẩu không được đưa vào URL hoặc nội dung báo cáo.",
+      "route": "/login",
+      "view": "auth/login.blade.php",
+      "source": "app/Http/Controllers/Auth/AuthenticatedSessionController.php",
+      "tests": [
+        [
+          "Sai mật khẩu",
+          "Đăng nhập bằng mật khẩu không khớp.",
+          "Không tạo phiên xác thực."
+        ],
+        [
+          "Truy cập sai vai trò",
+          "Tenant gọi route quản trị tài chính.",
+          "Bị từ chối ở máy chủ."
+        ]
+      ],
+      "section": "2.14"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "tuan-tu-taikhoan",
+    "caption": "Biểu đồ tuần tự đăng ký đăng nhập và phân quyền",
+    "kind": "sequence",
+    "module": {
+      "key": "taikhoan",
+      "title": "Đăng ký đăng nhập và phân quyền",
+      "actor": "Khách truy cập và người dùng",
+      "tables": [],
+      "intro": "Tài khoản là điểm vào các khu vực theo vai trò. Khách tự đăng ký nhận vai trò customer để đặt phòng; khi được duyệt, tài khoản chuyển sang tenant để tiếp tục thủ tục và sử dụng cổng người thuê. Vai trò admin được dùng cho khu quản trị, không được cấp qua biểu mẫu đăng ký công khai.",
+      "cases": [
+        "Đăng ký tài khoản khách",
+        "Đăng nhập theo vai trò",
+        "Cập nhật hồ sơ cá nhân",
+        "Đăng xuất khỏi hệ thống"
+      ],
+      "actions": [
+        [
+          "Đăng nhập",
+          "Xác thực tài khoản và mở khu vực phù hợp.",
+          [
+            "Nhập email và mật khẩu.",
+            "LoginRequest thực hiện xác thực và giới hạn thử đăng nhập.",
+            "Đăng nhập thành công thì tái tạo mã phiên.",
+            "Admin vào dashboard quản trị, tenant vào dashboard người thuê, customer vào danh sách yêu cầu đặt thuê."
+          ]
+        ],
+        [
+          "Đăng xuất",
+          "Kết thúc phiên truy cập hiện tại.",
+          [
+            "Người dùng chọn đăng xuất.",
+            "Máy chủ gọi logout cho web guard.",
+            "Hủy phiên và tái tạo token CSRF.",
+            "Chuyển về trang chủ công khai."
+          ]
+        ]
+      ],
+      "rules": "Nhóm route quản trị có auth, verified và role:admin; nhóm người thuê có role:tenant. Mô hình User hiện chưa triển khai MustVerifyEmail, vì vậy không kết luận middleware verified đang buộc mọi tài khoản xác minh email. Truy cập từng hồ sơ thuê còn phải kiểm tra chủ sở hữu.",
+      "flow": [
+        "Gửi email và mật khẩu",
+        "Kiểm tra số lần đăng nhập sai",
+        "Kiểm tra tài khoản hợp lệ",
+        "Tạo lần làm việc mới",
+        "Mở khu vực được cấp quyền"
+      ],
+      "ui": "Màn hình đăng nhập cung cấp email, mật khẩu, lựa chọn ghi nhớ và liên kết khôi phục mật khẩu. Màn hình đăng ký thu thập họ tên, email, điện thoại và mật khẩu theo biểu mẫu hiện có. Thông báo lỗi cần xác định trường sai và giữ dữ liệu được phép nhập lại; mật khẩu không được đưa vào URL hoặc nội dung báo cáo.",
+      "route": "/login",
+      "view": "auth/login.blade.php",
+      "source": "app/Http/Controllers/Auth/AuthenticatedSessionController.php",
+      "tests": [
+        [
+          "Sai mật khẩu",
+          "Đăng nhập bằng mật khẩu không khớp.",
+          "Không tạo phiên xác thực."
+        ],
+        [
+          "Truy cập sai vai trò",
+          "Tenant gọi route quản trị tài chính.",
+          "Bị từ chối ở máy chủ."
+        ]
+      ],
+      "section": "2.14"
+    }
+  },
+  {
+    "type": "figure",
+    "name": "kientruc",
+    "caption": "Mô hình xử lý yêu cầu trong ứng dụng",
+    "kind": "architecture"
+  }
+]

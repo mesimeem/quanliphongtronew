@@ -1,7 +1,5 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h4 class="fw-bold mb-0 text-dark" style="letter-spacing: -0.5px;">Trang Chủ Khách Thuê</h4>
-    </x-slot>
+    <x-slot name="header">Trang Chủ Khách Thuê</x-slot>
 
     <style>
         /* Modern Premium CSS Enhancements */
@@ -130,7 +128,19 @@
         </div>
     </div>
 
-    @if(!$contract)
+    @if($pendingBooking)
+    <section class="alert alert-info d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4" aria-labelledby="pending-booking-heading">
+        <div>
+            <h2 id="pending-booking-heading" class="h5 mb-2">Yêu cầu thuê đã được duyệt</h2>
+            <p class="mb-0 text-break">Phòng {{ $pendingBooking->room->name }} · {{ $pendingBooking->room->house->name }}. Vui lòng hoàn tất hồ sơ, ký hợp đồng và đặt cọc để nhận phòng.</p>
+        </div>
+        <a href="{{ route('booking.show', $pendingBooking) }}" class="btn btn-primary flex-shrink-0">
+            <i class="fas fa-arrow-right me-1" aria-hidden="true"></i> Tiếp tục thủ tục thuê
+        </a>
+    </section>
+    @endif
+
+    @if(!$contract && !$pendingBooking)
         <div class="premium-card text-center py-5">
             <div class="card-body">
                 <div class="mb-4">
@@ -145,7 +155,7 @@
                 </a>
             </div>
         </div>
-    @else
+    @elseif($contract)
 
     {{-- Debt alert --}}
     @if($unpaidAmount > 0)

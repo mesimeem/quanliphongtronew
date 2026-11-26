@@ -162,8 +162,8 @@
                             <div class="col-md-6">
                                 <label class="form-label fw-semibold">Số ngày hạn thanh toán</label>
                                 <div class="input-group">
-                                    <input type="number" name="invoice_due_days" class="form-control @error('invoice_due_days') is-invalid @enderror"
-                                        value="{{ old('invoice_due_days', $finance['invoice_due_days'] ?? 10) }}" min="1" max="60">
+                                    <input type="text" data-number-input inputmode="numeric" name="invoice_due_days" class="form-control @error('invoice_due_days') is-invalid @enderror"
+                                        value="{{ old('invoice_due_days', $finance['invoice_due_days'] ?? 10) }}" data-min="1" data-max="60">
                                     <span class="input-group-text">ngày</span>
                                     @error('invoice_due_days')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                 </div>
@@ -172,8 +172,8 @@
                             <div class="col-md-6">
                                 <label class="form-label fw-semibold">Thuế VAT (%)</label>
                                 <div class="input-group">
-                                    <input type="number" name="vat_rate" class="form-control @error('vat_rate') is-invalid @enderror"
-                                        value="{{ old('vat_rate', $finance['vat_rate'] ?? 0) }}" min="0" max="100" step="0.5">
+                                    <input type="text" data-number-input inputmode="decimal" name="vat_rate" class="form-control @error('vat_rate') is-invalid @enderror"
+                                        value="{{ old('vat_rate', $finance['vat_rate'] ?? 0) }}" data-min="0" data-max="100" data-step="0.5">
                                     <span class="input-group-text">%</span>
                                     @error('vat_rate')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                 </div>
@@ -182,8 +182,8 @@
                             <div class="col-md-6">
                                 <label class="form-label fw-semibold">Phí trả trễ / tháng (%)</label>
                                 <div class="input-group">
-                                    <input type="number" name="late_fee_rate" class="form-control @error('late_fee_rate') is-invalid @enderror"
-                                        value="{{ old('late_fee_rate', $finance['late_fee_rate'] ?? 2) }}" min="0" max="100" step="0.5">
+                                    <input type="text" data-number-input inputmode="decimal" name="late_fee_rate" class="form-control @error('late_fee_rate') is-invalid @enderror"
+                                        value="{{ old('late_fee_rate', $finance['late_fee_rate'] ?? 2) }}" data-min="0" data-max="100" data-step="0.5">
                                     <span class="input-group-text">%</span>
                                     @error('late_fee_rate')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                 </div>
