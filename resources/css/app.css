@@ -1,3 +1,5 @@
+@import './number-inputs.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,7 +10,8 @@
 .ops-breakdown { min-width: 0 !important; width: 100%; }
 .ops-breakdown td:last-child, .ops-breakdown th:last-child { white-space: nowrap; }
 @media (max-width: 575px) {
-    .ops-breakdown td, .ops-breakdown th { padding: 12px 8px !important; }
+    .table.ops-breakdown > :not(caption) > tr > td,
+    .table.ops-breakdown > :not(caption) > tr > th { padding: 12px 8px !important; }
 }
 @media print {
     .sidebar, .main-header, footer, .d-print-none { display: none !important; }
@@ -46,6 +49,7 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: #b43b3215; 
 .brand-name { color: var(--bp-ink); font-size: 16px; font-weight: 700; white-space: nowrap; }
 .logo-header .nav-toggle { margin-left: auto; }
 .logo-header .btn-toggle, .logo-header .topbar-toggler { color: #737b83 !important; }
+.logo-header .btn-toggle { width: 44px; height: 44px; align-items: center; justify-content: center; }
 .sidebar .nav { padding: 9px 12px 25px; }
 .sidebar .nav-section { margin: 20px 12px 7px; padding: 0; }
 .sidebar .nav-section:first-child { margin-top: 12px; }
@@ -87,10 +91,18 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: #b43b3215; 
 .table { color: var(--bp-ink); font-size: 12px; font-variant-numeric: tabular-nums; }
 .table thead th { padding: 13px 18px; border-bottom: 1px solid var(--bp-line); color: #727b84; font-size: 11px; font-weight: 500; text-transform: none; background: #f8f9fb; white-space: nowrap; }
 .table tbody td { padding: 17px 18px; border-color: #edf0f2; vertical-align: middle; line-height: 1.65; }
+.contract-meta-table { width: 100%; table-layout: fixed; }
+.contract-meta-table td { overflow-wrap: anywhere; word-break: break-word; }
+.contract-meta-table td:first-child { width: 35%; }
 .table-hover tbody tr:hover, .table tbody tr:hover { background: #fafbfc; }
 .table td .fw-bold { font-weight: 600 !important; }
 .table .text-primary { color: #323b44 !important; }
 .table td small { font-size: 10px; }
+.ops-record-title { max-width: 240px; overflow-wrap: anywhere; }
+.ops-record-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.ops-record-actions .btn { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+.ops-utility-details { margin-top: 6px; color: var(--bp-muted); font-size: 12px; line-height: 1.7; }
+.ops-utility-details span { display: block; }
 .form-control, .form-select, input.form-control, select.form-control, textarea.form-control { min-height: 40px; border: 1px solid #cfd5da; border-radius: 5px; color: var(--bp-ink); background-color: #fff; font-size: 12px; box-shadow: none; }
 .form-control:focus, .form-select:focus, input.form-control:focus, select.form-control:focus, textarea.form-control:focus { border-color: #b43b32; box-shadow: 0 0 0 3px #b43b3212; }
 .form-group { padding: 10px 0; }
@@ -194,6 +206,8 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: #b43b3215; 
     .page-inner { padding: 23px 20px 30px; }
     .workspace-label { display: none; }
     .logo-header .brand-name { font-size: 16px; }
+    .logo-header .topbar-toggler.more { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex: 0 0 44px; line-height: 1; }
+    .main-header-logo .logo-header { padding-right: 10px; padding-left: 10px; }
     .main-header-logo .logo-header { border-bottom: 1px solid var(--bp-line); }
     .main-header .navbar-header { border-top: 1px solid var(--bp-line); }
 }
@@ -212,6 +226,29 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: #b43b3215; 
     .admin-filter-form { width: 100%; }
     .admin-filter-form .form-select { flex: 1; min-width: 130px; }
     .table { min-width: 620px; }
+    .contract-meta-table { min-width: 0; width: 100%; }
+    .ops-list-tools { width: 100%; flex-wrap: wrap; }
+    .ops-list-tools .input-group { width: 100% !important; }
+    .ops-list-filter .form-control, .ops-list-filter .form-select { min-height: 44px; font-size: 16px; }
+    .ops-list-filter .form-select { flex: 1 1 180px; min-width: 0; width: 100% !important; }
+}
+@media (max-width: 991px) {
+    .ops-responsive-table { display: block; min-width: 0; width: 100%; }
+    .ops-responsive-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .ops-responsive-table tbody { display: block; width: 100%; }
+    .ops-responsive-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 18px 16px; border-bottom: 1px solid var(--bp-line); background: #fff; }
+    .table.ops-responsive-table > tbody > tr > td { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 0 !important; border: 0; font-size: 13px; text-align: left !important; white-space: normal !important; overflow-wrap: anywhere; }
+    .ops-responsive-table td > br { display: none; }
+    .ops-responsive-table td[data-label]::before { content: attr(data-label); color: var(--bp-muted); font-size: 12px; font-weight: 400; }
+    .ops-responsive-table tbody .ops-record-primary, .ops-responsive-table tbody .ops-record-controls, .ops-responsive-table td[colspan] { grid-column: 1 / -1; }
+    .ops-responsive-table tbody .ops-record-primary { font-size: 14px; }
+    .table.ops-responsive-table > tbody > tr > .ops-record-controls { padding-top: 12px !important; border-top: 1px solid var(--bp-line); }
+    .ops-responsive-table .ops-record-title { max-width: none; }
+    .ops-responsive-table .ops-record-actions { justify-content: flex-start; }
+    .ops-responsive-table .ops-record-actions .btn { font-size: 13px; }
+    .ops-responsive-table .badge { align-self: flex-start; white-space: normal; font-size: 12px; }
+    .ops-responsive-table td small { font-size: 12px; }
+    .ops-responsive-table td .d-flex > div { min-width: 0; }
 }
 @media (max-width: 575px) {
     .page-header .page-title { font-size: 21px; }
@@ -341,6 +378,10 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: #b43b3215; 
     .sidebar .nav-item > a p, .sidebar .ops-nav-links a, .ops-nav-group summary { font-size: 13px; }
 }
 @media (max-width: 767px) {
+    .contract-meta-table { font-size: 12px; }
+    .contract-meta-table td { white-space: normal; }
+    .maintenance-priority .btn { white-space: normal; line-height: 1.35; text-align: center; }
+    .maintenance-priority .fw-semibold, .maintenance-priority small { text-align: center; overflow-wrap: anywhere; }
     .billing-room { grid-template-columns: minmax(0, 1fr); }
     .billing-room-identity, .billing-billed-status { grid-column: auto; }
     .billing-meter legend { font-size: 14px; }

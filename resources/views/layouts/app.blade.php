@@ -87,7 +87,7 @@
                         <button class="btn btn-toggle toggle-sidebar" aria-label="Thu gọn thanh bên" title="Thu gọn thanh bên"><i class="gg-menu-right" aria-hidden="true"></i></button>
                         <button class="btn btn-toggle sidenav-toggler" aria-label="Mở thanh bên" title="Mở thanh bên"><i class="gg-menu-left" aria-hidden="true"></i></button>
                     </div>
-                    <button class="topbar-toggler more" aria-label="Mở menu tài khoản"><i class="gg-more-vertical-alt" aria-hidden="true"></i></button>
+                    <button type="button" class="topbar-toggler more" aria-label="Mở menu tài khoản" aria-controls="app-topbar" aria-expanded="false"><i class="gg-more-vertical-alt" aria-hidden="true"></i></button>
                 </div>
             </div>
 
@@ -206,6 +206,11 @@
                                 <i class="fas fa-home"></i><p>Phòng của tôi</p>
                             </a>
                         </li>
+                        <li class="nav-item {{ request()->routeIs('booking.*') ? 'active' : '' }}">
+                            <a href="{{ route('booking.index') }}">
+                                <i class="fas fa-clipboard-list" aria-hidden="true"></i><p>Yêu cầu của tôi</p>
+                            </a>
+                        </li>
                         <li class="nav-item {{ request()->routeIs('tenant.invoices.*') ? 'active' : '' }}">
                             <a href="{{ route('tenant.invoices.index') }}">
                                 <i class="fas fa-file-invoice-dollar"></i><p>Hóa đơn</p>
@@ -242,11 +247,11 @@
                             <button class="btn btn-toggle toggle-sidebar" aria-label="Thu gọn thanh bên"><i class="gg-menu-right" aria-hidden="true"></i></button>
                             <button class="btn btn-toggle sidenav-toggler" aria-label="Mở thanh bên"><i class="gg-menu-left" aria-hidden="true"></i></button>
                         </div>
-                        <button class="topbar-toggler more" aria-label="Mở menu tài khoản"><i class="gg-more-vertical-alt" aria-hidden="true"></i></button>
+                        <button type="button" class="topbar-toggler more" aria-label="Mở menu tài khoản" aria-controls="app-topbar" aria-expanded="false"><i class="gg-more-vertical-alt" aria-hidden="true"></i></button>
                     </div>
                 </div>
 
-                <nav class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
+                <nav id="app-topbar" class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
                     <div class="container-fluid">
                         {{-- Page title on left --}}
                         <div class="workspace-label"><span class="workspace-dot" aria-hidden="true"></span>{{ Auth::user()->hasRole('admin') ? 'Quản lý nhà trọ' : 'Dành cho khách thuê' }}</div>

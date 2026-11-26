@@ -37,7 +37,7 @@
                     <div class="row">
                         <div class="col-md-6">
                             <h6 class="fw-bold text-primary"><i class="fas fa-door-open me-1"></i> Phòng thuê</h6>
-                            <table class="table table-sm table-borderless mb-3">
+                            <table class="table table-sm table-borderless mb-3 contract-meta-table">
                                 <tr><td class="text-muted">Phòng</td><td class="fw-bold text-primary fs-5">{{ $contract->room->name }}</td></tr>
                                 <tr><td class="text-muted">Chi nhánh</td><td>{{ $contract->room->house->name }}</td></tr>
                                 <tr><td class="text-muted">Địa chỉ</td><td>{{ $contract->room->house->address }}</td></tr>
@@ -46,7 +46,7 @@
                         </div>
                         <div class="col-md-6">
                             <h6 class="fw-bold text-primary"><i class="fas fa-user me-1"></i> Khách thuê</h6>
-                            <table class="table table-sm table-borderless mb-3">
+                            <table class="table table-sm table-borderless mb-3 contract-meta-table">
                                 <tr><td class="text-muted">Họ tên</td><td class="fw-bold">{{ $contract->tenant->user->name }}</td></tr>
                                 <tr><td class="text-muted">Email</td><td>{{ $contract->tenant->user->email }}</td></tr>
                                 <tr><td class="text-muted">CCCD</td><td class="font-monospace">{{ $contract->tenant->cccd ?? 'N/A' }}</td></tr>
